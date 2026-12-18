@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Cuestionario interactivo de autoevaluación de 10 preguntas sobre Herramientas Digitales para Profesores, con cuadros estadísticos y exportación a Excel. Funciona sin conexión y sin librerías externas.">
+<title>Cuestionario de autoevaluación · Herramientas Digitales para Profesores</title>
+<style>
+:root {
+  --azul: #0F2C59;
+  --azul-oscuro: #0A1F40;
+  --azul-100: #E7EDF6;
+  --fondo: #F8FAFC;
+  --blanco: #ffffff;
+  --ambar: #B45309;
+  --ambar-oscuro: #92400E;
+  --ambar-100: #FDF1E3;
+  --ambar-borde: #E6B98A;
+  --ambar-texto: #7C3A06;
+  --exito-fondo: #FFF6C2;
+  --exito-borde: #D9B93C;
+  --exito-texto: #5A4300;
+  --texto: #1B2433;
+  --muted: #4A5668;
+  --borde: #C9D4E3;
+  --radio: 14px;
+  --sombra: 0 1px 2px rgba(15, 44, 89, .08), 0 10px 24px rgba(15, 44, 89, .06);
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { max-width: 100%; }
+
+:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 1.75rem);
+}
+
+.cabecera {
+  background: var(--azul);
+  color: #ffffff;
+  padding-block: 1.4rem;
+}
+.cabecera :focus-visible { outline-color: #FDE68A; }
+
+.cabecera-supra {
+  margin: 0;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #FDE68A;
+}
+
+.cabecera h1 {
+  margin: .2rem 0 .15rem;
+  font-size: clamp(1.4rem, 3vw, 1.95rem);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.cabecera-sub {
+  margin: 0;
+  font-size: .95rem;
+  color: #DCE6F5;
+}
+
+main {
+  padding-block: clamp(1.1rem, 3vw, 1.9rem) 2.5rem;
+}
+
+.tarjeta {
+  padding: clamp(1rem, 2.6vw, 1.75rem);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.instrucciones {
+  margin: 0 0 1rem;
+  padding: .8rem 1rem;
+  border-left: 5px solid var(--azul);
+  border-radius: 8px;
+  background: var(--azul-100);
+}
+
+.instrucciones p { margin: 0; }
+.instrucciones strong { color: var(--azul); }
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  margin-bottom: 1.25rem;
+}
+.campo label {
+  font-weight: 700;
+  color: var(--azul);
+}
+.campo input {
+  width: 100%;
+  max-width: 320px;
+  min-height: 44px;
+  padding: .55rem .7rem;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+}
+.campo input:focus-visible { border-color: var(--azul); }
+.campo .ayuda {
+  margin: 0;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.mensaje-error {
+  margin: 0 0 1rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--ambar-borde);
+  border-left: 5px solid var(--ambar);
+  border-radius: 8px;
+  background: var(--ambar-100);
+  color: var(--ambar-texto);
+  font-weight: 700;
+}
+
+.pregunta {
+  margin: 0 0 1rem;
+  padding: .95rem 1.05rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--blanco);
+  min-width: 0;
+}
+.pregunta legend {
+  padding: 0 .25rem;
+  color: var(--azul);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.opciones {
+  display: grid;
+  gap: .45rem;
+  margin-top: .5rem;
+}
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  min-height: 44px;
+  padding: .55rem .7rem;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  background: var(--blanco);
+  cursor: pointer;
+  font-size: .96rem;
+}
+.opcion:hover { background: #F1F6FB; }
+.opcion input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: .12rem 0 0;
+  accent-color: var(--azul);
+}
+.opcion input:focus-visible { outline-offset: 2px; }
+
+.pregunta input:disabled + span,
+.pregunta input:disabled ~ span { cursor: default; }
+
+.opcion.es-correcta {
+  border-color: var(--exito-borde);
+  background: var(--exito-fondo);
+}
+.opcion.es-elegida-mal {
+  border-color: var(--ambar);
+  background: var(--ambar-100);
+}
+
+.retro {
+  margin: .7rem 0 0;
+  padding: .7rem .85rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: .93rem;
+}
+.retro.es-ok { background: var(--exito-fondo); border-color: var(--exito-borde); color: var(--exito-texto); }
+.retro.es-no { background: var(--ambar-100); border-color: var(--ambar-borde); color: var(--ambar-texto); }
+.retro p { margin: 0 0 .25rem; }
+.retro p:last-child { margin-bottom: 0; }
+.retro .retro-estado { font-weight: 800; }
+.retro .retro-correcta strong { font-weight: 800; }
+
+.resumen {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 2px solid var(--azul);
+  border-radius: 12px;
+  background: var(--azul-100);
+}
+.resumen:focus-visible { outline-offset: 3px; }
+.resumen h2 {
+  margin: 0 0 .35rem;
+  font-size: 1.2rem;
+  color: var(--azul);
+}
+.resumen .puntaje {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--azul);
+}
+.resumen .detalle { margin: .25rem 0 0; color: var(--texto); }
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.15rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 46px;
+  min-width: 46px;
+  padding: .6rem 1rem;
+  border: 2px solid var(--azul);
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--azul);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.btn:hover { background: var(--azul-100); }
+.btn-primario { background: var(--azul); color: #ffffff; }
+.btn-primario:hover { background: var(--azul-oscuro); }
+.btn-ambar { background: var(--ambar); border-color: var(--ambar); color: #ffffff; }
+.btn-ambar:hover { background: var(--ambar-oscuro); border-color: var(--ambar-oscuro); }
+.btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  background: var(--fondo);
+  color: var(--muted);
+  border-color: var(--borde);
+}
+
+.nota-csv {
+  margin: .65rem 0 0;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.estadisticas {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+.estadisticas h2 {
+  margin: 0 0 .3rem;
+  font-size: 1.2rem;
+  color: var(--azul);
+}
+.estadisticas h3 {
+  margin: 1.05rem 0 .35rem;
+  font-size: 1rem;
+  color: var(--azul);
+}
+.estadisticas-nota {
+  margin: 0 0 .65rem;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.scorecards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: .6rem;
+  margin: .4rem 0 .25rem;
+}
+.score {
+  padding: .65rem .75rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--fondo);
+}
+.score-valor {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--azul);
+}
+.score-etiqueta {
+  display: block;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.score-ok { border-color: var(--exito-borde); background: var(--exito-fondo); }
+.score-ok .score-valor { color: var(--exito-texto); }
+.score-alerta { border-color: var(--ambar-borde); background: var(--ambar-100); }
+.score-alerta .score-valor { color: var(--ambar-texto); }
+
+.grafica-leyenda {
+  margin: 0 0 .45rem;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.barras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .45rem;
+}
+.barras li {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr auto;
+  align-items: center;
+  gap: .5rem;
+  font-size: .9rem;
+}
+.barra-etiqueta { font-weight: 700; color: var(--azul); }
+.barra-pista {
+  position: relative;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: var(--azul-100);
+}
+.barra-relleno {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--azul);
+}
+.barra-ok { background: #2F7D32; }
+.barra-media { background: var(--ambar); }
+.barra-baja { background: #B42318; }
+.barra-linea-meta {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 80%;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--azul-oscuro);
+}
+.barra-valor {
+  font-weight: 700;
+  font-size: .85rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto);
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+  margin-top: .5rem;
+}
+.tabla-estadisticas {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+.tabla-estadisticas caption {
+  padding-bottom: .35rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--azul);
+}
+.tabla-estadisticas th,
+.tabla-estadisticas td {
+  padding: .45rem .5rem;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  vertical-align: top;
+}
+.tabla-estadisticas thead th {
+  background: var(--azul-100);
+  color: var(--azul);
+  font-size: .82rem;
+}
+.tabla-estadisticas .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.celda-ok { color: var(--exito-texto); font-weight: 700; }
+.celda-no { color: var(--ambar-texto); font-weight: 700; }
+.acciones-estadisticas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin-top: .85rem;
+}
+.estado-historial {
+  margin: 0;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.pie {
+  margin-top: 1.25rem;
+  padding-block: 1.1rem;
+  font-size: .85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .acciones .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media print {
+  body { background: #ffffff; }
+  .cabecera { background: #ffffff !important; color: #000000 !important; }
+  .cabecera-supra, .cabecera h1, .cabecera-sub { color: #000000 !important; }
+  .acciones, .nota-csv { display: none !important; }
+  .tarjeta { box-shadow: none; border: 0; padding: 0; }
+  .retro { break-inside: avoid; }
+  .pregunta { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <p class="cabecera-supra">Herramientas Digitales para Profesores</p>
+    <h1>Cuestionario de autoevaluación</h1>
+    <p class="cabecera-sub">Ecosistema multimedia interactivo · Grupo 1</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <div class="tarjeta">
+    <div class="instrucciones">
+      <p><strong>Antes de empezar:</strong> ingresa solo tu <strong>código de participante</strong> (por ejemplo, U01). No escribas nombres, DNI, correos ni teléfonos. Responde las 10 preguntas y pulsa <strong>«Finalizar y ver respuestas»</strong>; al final verás tu resultado y los cuadros estadísticos.</p>
+    </div>
+
+    <form id="formCuestionario" autocomplete="off" novalidate>
+      <div class="campo">
+        <label for="codigo">Código de participante</label>
+        <input type="text" id="codigo" name="codigo" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej.: U01" aria-describedby="ayudaCodigo" required>
+        <p class="ayuda" id="ayudaCodigo">Solo tu código (letras y números), sin datos personales.</p>
+      </div>
+
+      <p class="mensaje-error" id="mensajeError" role="alert" hidden></p>
+
+      <fieldset class="pregunta" data-pregunta="1">
+        <legend>1. ¿Cuántos módulos temáticos integran el ecosistema y cuáles son?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="q1" value="a" data-correct="true"><span>4: WhatsApp, Google Meet, Google Drive y Padlet</span></label>
+          <label class="opcion"><input type="radio" name="q1" value="b" data-correct="false"><span>1: solo Google Classroom</span></label>
+          <label class="opcion"><input type="radio" name="q1" value="c" data-correct="false"><span>5: WhatsApp, Meet, Drive, Padlet y Canva</span></label>
+          <label class="opcion"><input type="radio" name="q1" value="d" data-correct="false"><span>20: uno por cada subtema</span></label>
+        </div>
+        <div class="retro" hidden></div>
+      </fieldset>
+
+      <fieldset class="pregunta" data-pregunta="2">
+        <legend>2. ¿Qué código de clase se usa para ingresar al aula virtual en Google Classroom?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="q2" value="a" data-correct="false"><span>classroom2026</span></label>
+          <label class="opcion"><input type="radio" name="q2" value="b" data-correct="true"><span>ljhk7k3e</span></label>
+          <label class="opcion"><input type="radio" name="q2" value="c" data-correct="false"><span>HDP-GRUPO1</span></label>
+          <label class="opcion"><input type="radio" name="q2" value="d" data-correct="false"><span>No se necesita código</span></label>
+        </div>
+        <div class="retro" hidden></div>
+      </fieldset>
+
+      <fieldset class="pregunta" data-pregunta="3">
+        <legend>3. ¿Qué recurso garantiza que un video educativo sea accesible sin depender del audio?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="q3" value="a" data-correct="true"><span>Subtítulos revisados y pistas VTT</span></label>
+          <label class="opcion"><input type="radio" name="q3" value="b" data-correct="false"><span>Aumentar el volumen del audio</span></label>
+          <label class="opcion"><input type="radio" name="q3" value="c" data-correct="false"><span>Agregar música de fondo</span></label>
+          <label class="opcion"><input type="radio" name="q3" value="d" data-correct="false"><span>Transcripción automática sin revisión</span></label>
+        </div>
+        <div class="retro" hidden></div>
+      </fieldset>
+
+      <fieldset class="pregunta" data-pregunta="4">
+        <legend>4. Según el piloto, ¿qué resultado quedó por debajo de la meta de 80 % y motivó el ajuste de la versión 1 a la versión 2?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="q4" value="a" data-correct="false"><span>Google Forms con 87,50 %</span></label>
+          <label class="opcion"><input type="radio" name="q4" value="b" data-correct="true"><span>H5P con 60,83 %</span></label>
+          <label class="opcion"><input type="radio" name="q4" value="c" data-correct="false"><span>Google Classroom con 95,00 %</span></label>
+          <label class="opcion"><input type="radio" name="q4" value="d" data-correct="false"><span>Participación con 100,00 %</span></label>
+        </div>
+        <div class="retro" hidden></div>
+      </fieldset>
+
+      <fieldset class="pregunta" data-pregunta="5">
+        <legend>5. ¿Bajo qué licencia se comparten los recursos del proyecto?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="q5" value="a" data-correct="false"><span>Todos los derechos reservados</span></label>
+          <label class="opcion"><input type="radio" name="q5" value="b" data-correct="false"><span>Dominio público</span></label>
+          <label class="opcion"><input type="radio" name="q5" value="c" data-correct="true"><span>Creative Commons CC BY-NC 4.0</span></label>
+          <label class="opcion"><input type="radio" name="q5" value="d" data-correct="false"><span>Creative Commons CC BY-SA 4.0</span></label>
+        </div>
+        <div class="retro" hidden></div>
+      </fieldset>
+
+      <fieldset class="pregunta" data-pregunta="6">
+        <legend>6. ¿Cómo deben numerarse los módulos y los subtemas para evitar el H01?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="q6" value="a" data-correct="true"><span>Módulos 1 a 4 y subtemas 1.0 a 4.5</span></label>
+          <label class="opcion"><input type="radio" name="q6" value="b" data-correct="false"><span>Sin numeración, solo títulos</span></label>
+          <label class="opcion"><input type="radio" name="q6" value="c" data-correct="false"><span>Por fecha de publicación</span></label>
+          <label class="opcion"><input type="radio" name="q6" value="d" data-correct="false"><span>Con los nombres de los docentes</span></label>
+        </div>
+        <div class="retro" hidden></div>
+      </fieldset>
+
+      <fieldset class="pregunta" data-pregunta="7">
+        <legend>7. ¿Dónde se refuerzan las explicaciones sobre privacidad y seguridad (H09)?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="q7" value="a" data-correct="true"><span>En las infografías</span></label>
+          <label class="opcion"><input type="radio" name="q7" value="b" data-correct="false"><span>Solo en el correo de bienvenida</span></label>
+          <label class="opcion"><input type="radio" name="q7" value="c" data-correct="false"><span>En ningún recurso</span></label>
+          <label class="opcion"><input type="radio" name="q7" value="d" data-correct="false"><span>Únicamente en el cuestionario final</span></label>
+        </div>
+        <div class="retro" hidden></div>
+      </fieldset>
+
+      <fieldset class="pregunta" data-pregunta="8">
+        <legend>8. ¿Cuáles son los cuatro videos interactivos Lumi/H5P (v1) del proyecto?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="q8" value="a" data-correct="true"><span>RI-01 WhatsApp, RI-02 Google Meet, RI-03 Google Drive y RI-04 Padlet</span></label>
+          <label class="opcion"><input type="radio" name="q8" value="b" data-correct="false"><span>RI-05 WhatsApp y RI-06 Google Meet</span></label>
+          <label class="opcion"><input type="radio" name="q8" value="c" data-correct="false"><span>Los 5 videos convencionales subtitulados</span></label>
+          <label class="opcion"><input type="radio" name="q8" value="d" data-correct="false"><span>Solo RI-01 WhatsApp y RI-02 Google Meet</span></label>
+        </div>
+        <div class="retro" hidden></div>
+      </fieldset>
+
+      <fieldset class="pregunta" data-pregunta="9">
+        <legend>9. ¿Cuál es el contraste mínimo de texto que exige WCAG 2.2 AA?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="q9" value="a" data-correct="true"><span>4.5:1</span></label>
+          <label class="opcion"><input type="radio" name="q9" value="b" data-correct="false"><span>3:1</span></label>
+          <label class="opcion"><input type="radio" name="q9" value="c" data-correct="false"><span>7:1</span></label>
+          <label class="opcion"><input type="radio" name="q9" value="d" data-correct="false"><span>No establece un mínimo</span></label>
+        </div>
+        <div class="retro" hidden></div>
+      </fieldset>
+
+      <fieldset class="pregunta" data-pregunta="10">
+        <legend>10. ¿Qué decisión Gate se tomó tras el piloto v1?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="q10" value="a" data-correct="true"><span>Ajustar el producto (v1 → v2) antes de la implementación ampliada</span></label>
+          <label class="opcion"><input type="radio" name="q10" value="b" data-correct="false"><span>Implementar sin cambios</span></label>
+          <label class="opcion"><input type="radio" name="q10" value="c" data-correct="false"><span>Cancelar el proyecto</span></label>
+          <label class="opcion"><input type="radio" name="q10" value="d" data-correct="false"><span>Ampliar la muestra a 60 docentes</span></label>
+        </div>
+        <div class="retro" hidden></div>
+      </fieldset>
+
+      <div class="acciones">
+        <button type="submit" class="btn btn-primario" id="btnFinalizar">Finalizar y ver respuestas</button>
+        <button type="button" class="btn" id="btnReiniciar">Reiniciar</button>
+        <button type="button" class="btn btn-ambar" id="btnDescargar" disabled>Descargar resultados (Excel .xlsx)</button>
+      </div>
+      <p class="nota-csv">El archivo se descarga en formato Excel (.xlsx), listo para abrir en Microsoft Excel o Google Sheets, con tildes y eñes correctas.</p>
+    </form>
+
+    <section class="resumen" id="resumen" tabindex="-1" aria-live="polite" hidden>
+      <h2 id="resumenTitulo">Resultado de la autoevaluación</h2>
+      <p class="puntaje" id="resumenPuntaje"></p>
+      <p class="detalle" id="resumenDetalle"></p>
+    </section>
+
+    <section class="estadisticas" id="estadisticas" aria-labelledby="estadisticasTitulo" hidden>
+      <h2 id="estadisticasTitulo">Cuadros estadísticos</h2>
+      <p class="estadisticas-nota" id="estadisticasNota">Resumen de tu intento y estadísticas acumuladas de los intentos finalizados en este dispositivo. Los códigos de participante son anonimizados.</p>
+      <div class="scorecards" id="scorecards"></div>
+
+      <h3>Tu puntaje frente a la meta</h3>
+      <p class="grafica-leyenda">La línea vertical marca la meta de 80 %. <span aria-hidden="true">Verde ≥ 80 % · Ámbar 60–79 % · Rojo &lt; 60 %.</span></p>
+      <ul class="barras" id="graficaMeta"></ul>
+
+      <h3>Aciertos por pregunta (acumulado)</h3>
+      <p class="grafica-leyenda">Porcentaje de respuestas correctas de todos los intentos registrados, por pregunta. La línea vertical marca la meta de 80 %.</p>
+      <ul class="barras" id="graficaPreguntas"></ul>
+
+      <h3>Detalle por pregunta</h3>
+      <div class="tabla-scroll">
+        <table class="tabla-estadisticas">
+          <caption>Resultado de este intento y acumulado por pregunta</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="num">N.º</th>
+              <th scope="col">Pregunta</th>
+              <th scope="col">Tu resultado</th>
+              <th scope="col" class="num">Aciertos</th>
+              <th scope="col" class="num">% acumulado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaEstadisticas"></tbody>
+        </table>
+      </div>
+
+      <div class="acciones-estadisticas">
+        <button type="button" class="btn" id="btnBorrarHistorial">Borrar historial estadístico</button>
+        <p class="estado-historial" id="estadoHistorial" role="status"></p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="pie">
+    <p>Actividad de autoevaluación formativa · No se envía información a ningún servidor; el historial estadístico se guarda solo en este dispositivo.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var EXPLICACIONES = {
+    q1: {
+      correcta: "4: WhatsApp, Google Meet, Google Drive y Padlet",
+      explica: "El ecosistema tiene 1 módulo introductorio y 4 módulos temáticos (20 subtemas en total). Canva es una herramienta de diseño, no un módulo."
+    },
+    q2: {
+      correcta: "ljhk7k3e",
+      explica: "El aula virtual está en Google Classroom y el código de la clase es ljhk7k3e."
+    },
+    q3: {
+      correcta: "Subtítulos revisados y pistas VTT",
+      explica: "Los subtítulos y las pistas VTT permiten seguir el video sin depender del audio (H06 y H11). La transcripción automática sin revisión puede contener errores."
+    },
+    q4: {
+      correcta: "H5P con 60,83 %",
+      explica: "H5P quedó en 60,83 %, por debajo de la meta de 80 %, y motivó el ajuste v1 → v2. Google Forms (87,50 %), Google Classroom (95,00 %) y la participación (100,00 %) superaron la meta."
+    },
+    q5: {
+      correcta: "Creative Commons CC BY-NC 4.0",
+      explica: "La licencia declarada del proyecto es Creative Commons CC BY-NC 4.0 (reconocimiento, no comercial)."
+    },
+    q6: {
+      correcta: "Módulos 1 a 4 y subtemas 1.0 a 4.5",
+      explica: "Los módulos se numeran del 1 al 4 y los subtemas del 1.0 al 4.5, con una estructura numerada y visible en el aula (solución al H01)."
+    },
+    q7: {
+      correcta: "En las infografías",
+      explica: "Las infografías refuerzan las explicaciones sobre permisos, datos personales y configuración segura de cada herramienta (H09)."
+    },
+    q8: {
+      correcta: "RI-01 WhatsApp, RI-02 Google Meet, RI-03 Google Drive y RI-04 Padlet",
+      explica: "RI-01 a RI-04 son los 4 videos interactivos (uno por módulo temático); RI-05 y RI-06 son las 2 infografías interactivas Image Hotspots."
+    },
+    q9: {
+      correcta: "4.5:1",
+      explica: "WCAG 2.2 AA exige un contraste mínimo de 4.5:1 para el texto normal, además de controles de al menos 44 px y foco visible."
+    },
+    q10: {
+      correcta: "Ajustar el producto (v1 → v2) antes de la implementación ampliada",
+      explica: "El piloto mostró 60,83 % en H5P (meta ≥ 80 %), por lo que el Gate decidió ajustar el producto (v1 → v2) antes de la implementación ampliada."
+    }
+  };
+
+  var form = document.getElementById("formCuestionario");
+  var inputCodigo = document.getElementById("codigo");
+  var mensajeError = document.getElementById("mensajeError");
+  var btnFinalizar = document.getElementById("btnFinalizar");
+  var btnReiniciar = document.getElementById("btnReiniciar");
+  var btnDescargar = document.getElementById("btnDescargar");
+  var resumen = document.getElementById("resumen");
+  var resumenPuntaje = document.getElementById("resumenPuntaje");
+  var resumenDetalle = document.getElementById("resumenDetalle");
+  var preguntas = Array.prototype.slice.call(document.querySelectorAll(".pregunta"));
+  var ultimosResultados = null;
+
+  var estadisticas = document.getElementById("estadisticas");
+  var scorecards = document.getElementById("scorecards");
+  var graficaMeta = document.getElementById("graficaMeta");
+  var graficaPreguntas = document.getElementById("graficaPreguntas");
+  var tablaEstadisticas = document.getElementById("tablaEstadisticas");
+  var btnBorrarHistorial = document.getElementById("btnBorrarHistorial");
+  var estadoHistorial = document.getElementById("estadoHistorial");
+
+  var CLAVE_HISTORIAL = "hdtp_autoevaluacion_historial_v1";
+  var META_PORCENTAJE = 80;
+  var historial = cargarHistorial();
+
+  function cargarHistorial() {
+    try {
+      var crudo = window.localStorage.getItem(CLAVE_HISTORIAL);
+      if (!crudo) return [];
+      var datos = JSON.parse(crudo);
+      if (!Array.isArray(datos)) return [];
+      return datos.filter(function (r) {
+        return r && typeof r.porcentaje === "number" && typeof r.aciertos === "number" &&
+          typeof r.total === "number" && Array.isArray(r.respuestas);
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function guardarHistorial() {
+    try {
+      window.localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(historial));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function formatearPorcentaje(valor, decimales) {
+    var n = Number(valor) || 0;
+    if (decimales) {
+      var redondeado = Math.round(n * 10) / 10;
+      if (Math.abs(redondeado - Math.round(redondeado)) < 0.05) return String(Math.round(redondeado));
+      return redondeado.toFixed(1).replace(".", ",");
+    }
+    return String(Math.round(n));
+  }
+
+  function claseBarra(pct) {
+    if (pct >= META_PORCENTAJE) return "barra-ok";
+    if (pct >= 60) return "barra-media";
+    return "barra-baja";
+  }
+
+  function pintarBarras(contenedor, items) {
+    contenedor.innerHTML = "";
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      var etiqueta = document.createElement("span");
+      etiqueta.className = "barra-etiqueta";
+      etiqueta.textContent = item.etiqueta;
+
+      var pista = document.createElement("span");
+      pista.className = "barra-pista";
+      pista.setAttribute("aria-hidden", "true");
+      var relleno = document.createElement("span");
+      relleno.className = "barra-relleno " + item.clase;
+      var ancho = Math.max(0, Math.min(100, item.pct));
+      relleno.style.width = ancho + "%";
+      pista.appendChild(relleno);
+      if (item.meta) {
+        var linea = document.createElement("span");
+        linea.className = "barra-linea-meta";
+        pista.appendChild(linea);
+      }
+
+      var valor = document.createElement("span");
+      valor.className = "barra-valor";
+      valor.textContent = item.valor;
+
+      li.appendChild(etiqueta);
+      li.appendChild(pista);
+      li.appendChild(valor);
+      contenedor.appendChild(li);
+    });
+  }
+
+  function crearScore(valor, etiqueta, clase) {
+    var div = document.createElement("div");
+    div.className = "score" + (clase ? " " + clase : "");
+    var spanValor = document.createElement("span");
+    spanValor.className = "score-valor";
+    spanValor.textContent = valor;
+    var spanEtiqueta = document.createElement("span");
+    spanEtiqueta.className = "score-etiqueta";
+    spanEtiqueta.textContent = etiqueta;
+    div.appendChild(spanValor);
+    div.appendChild(spanEtiqueta);
+    return div;
+  }
+
+  function datosEstadisticos(registro, filas) {
+    var intentos = historial.length;
+    var suma = historial.reduce(function (acc, r) { return acc + r.porcentaje; }, 0);
+    var promedio = intentos ? suma / intentos : registro.porcentaje;
+    var preguntasEst = filas.map(function (f, i) {
+      var denom = 0;
+      var num = 0;
+      historial.forEach(function (r) {
+        if (r.respuestas[i]) {
+          denom += 1;
+          if (r.respuestas[i].correcta) num += 1;
+        }
+      });
+      if (!denom) {
+        denom = 1;
+        num = f.correcta ? 1 : 0;
+      }
+      return {
+        numero: Number(f.pregunta),
+        enunciado: f.enunciado,
+        correcta: f.correcta,
+        aciertos: num,
+        intentos: denom,
+        pct: (num / denom) * 100
+      };
+    });
+    return {
+      usuario: registro.usuario,
+      fecha: registro.fecha,
+      aciertos: registro.aciertos,
+      total: registro.total,
+      porcentaje: registro.porcentaje,
+      meta: META_PORCENTAJE,
+      estado: registro.porcentaje >= META_PORCENTAJE ? "Cumple" : "No cumple",
+      intentos: intentos,
+      promedio: promedio,
+      preguntas: preguntasEst
+    };
+  }
+
+  function renderEstadisticas(registro, filas) {
+    var est = datosEstadisticos(registro, filas);
+    var cumple = registro.porcentaje >= META_PORCENTAJE;
+
+    scorecards.innerHTML = "";
+    scorecards.appendChild(crearScore(est.aciertos + " / " + est.total, "Aciertos de este intento"));
+    scorecards.appendChild(crearScore(Math.round(est.porcentaje) + " %", "Porcentaje de aciertos", cumple ? "score-ok" : "score-alerta"));
+    scorecards.appendChild(crearScore("≥ " + META_PORCENTAJE + " %", cumple ? "Cumple la meta" : "No cumple la meta", cumple ? "score-ok" : "score-alerta"));
+    scorecards.appendChild(crearScore(String(est.intentos), est.intentos === 1 ? "Intento registrado" : "Intentos registrados"));
+
+    var itemsMeta = [{
+      etiqueta: "Tú",
+      pct: registro.porcentaje,
+      valor: Math.round(registro.porcentaje) + " %",
+      clase: claseBarra(registro.porcentaje),
+      meta: true
+    }];
+    if (est.intentos > 1) {
+      itemsMeta.push({
+        etiqueta: "Grupo",
+        pct: est.promedio,
+        valor: formatearPorcentaje(est.promedio, 1) + " %",
+        clase: claseBarra(est.promedio),
+        meta: true
+      });
+    }
+    pintarBarras(graficaMeta, itemsMeta);
+
+    pintarBarras(graficaPreguntas, est.preguntas.map(function (p) {
+      return {
+        etiqueta: "P" + p.numero,
+        pct: p.pct,
+        valor: formatearPorcentaje(p.pct, 1) + " % (" + p.aciertos + "/" + p.intentos + ")",
+        clase: claseBarra(p.pct),
+        meta: true
+      };
+    }));
+
+    tablaEstadisticas.innerHTML = "";
+    est.preguntas.forEach(function (p, i) {
+      var tr = document.createElement("tr");
+      var tdNum = document.createElement("td");
+      tdNum.className = "num";
+      tdNum.textContent = String(p.numero);
+      var tdPreg = document.createElement("td");
+      tdPreg.textContent = p.enunciado;
+      var tdRes = document.createElement("td");
+      var acerto = filas[i].correcta;
+      tdRes.className = acerto ? "celda-ok" : "celda-no";
+      tdRes.textContent = acerto ? "✓ Correcta" : "✗ Incorrecta";
+      var tdAciertos = document.createElement("td");
+      tdAciertos.className = "num";
+      tdAciertos.textContent = p.aciertos + " / " + p.intentos;
+      var tdPct = document.createElement("td");
+      tdPct.className = "num";
+      tdPct.textContent = formatearPorcentaje(p.pct, 1) + " %";
+      tr.appendChild(tdNum);
+      tr.appendChild(tdPreg);
+      tr.appendChild(tdRes);
+      tr.appendChild(tdAciertos);
+      tr.appendChild(tdPct);
+      tablaEstadisticas.appendChild(tr);
+    });
+
+    estadoHistorial.textContent = "";
+    estadisticas.hidden = false;
+  }
+
+  function borrarHistorialEstadistico() {
+    if (!ultimosResultados) return;
+    var confirmar = window.confirm("Se borrarán los intentos acumulados en este dispositivo. ¿Quieres continuar?");
+    if (!confirmar) return;
+    historial = [ultimosResultados.registro];
+    guardarHistorial();
+    renderEstadisticas(ultimosResultados.registro, ultimosResultados.filas);
+    estadoHistorial.textContent = "Historial borrado. Se conserva únicamente el intento actual.";
+  }
+
+  function mostrarError(texto) {
+    mensajeError.textContent = texto;
+    mensajeError.hidden = false;
+  }
+
+  function limpiarError() {
+    mensajeError.textContent = "";
+    mensajeError.hidden = true;
+  }
+
+  function fechaLocalISO() {
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var dia = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + dia;
+  }
+
+  function textoOpcion(input) {
+    var label = input.closest("label");
+    return label ? label.textContent.trim() : input.value;
+  }
+
+  function xmlEscape(valor) {
+    return String(valor == null ? "" : valor)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function columna(n) {
+    var s = "";
+    while (n > 0) {
+      var r = (n - 1) % 26;
+      s = String.fromCharCode(65 + r) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+
+  var crcTabla = null;
+  function crc32(bytes) {
+    if (!crcTabla) {
+      crcTabla = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        crcTabla[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = crcTabla[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function zip(files) {
+    var partes = [];
+    var central = [];
+    var offset = 0;
+    files.forEach(function (f) {
+      var nombre = new TextEncoder().encode(f.name);
+      var datos = f.data;
+      var crc = crc32(datos);
+      var tam = datos.length;
+
+      var local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0, true);
+      local.setUint16(8, 0, true);
+      local.setUint16(10, 0, true);
+      local.setUint16(12, 0x21, true);
+      local.setUint32(14, crc, true);
+      local.setUint32(18, tam, true);
+      local.setUint32(22, tam, true);
+      local.setUint16(26, nombre.length, true);
+      local.setUint16(28, 0, true);
+      partes.push(new Uint8Array(local.buffer), nombre, datos);
+
+      var dir = new DataView(new ArrayBuffer(46));
+      dir.setUint32(0, 0x02014b50, true);
+      dir.setUint16(4, 20, true);
+      dir.setUint16(6, 20, true);
+      dir.setUint16(8, 0, true);
+      dir.setUint16(10, 0, true);
+      dir.setUint16(12, 0, true);
+      dir.setUint16(14, 0x21, true);
+      dir.setUint32(16, crc, true);
+      dir.setUint32(20, tam, true);
+      dir.setUint32(24, tam, true);
+      dir.setUint16(28, nombre.length, true);
+      dir.setUint16(30, 0, true);
+      dir.setUint16(32, 0, true);
+      dir.setUint16(34, 0, true);
+      dir.setUint16(36, 0, true);
+      dir.setUint32(38, 0, true);
+      dir.setUint32(42, offset, true);
+      central.push(new Uint8Array(dir.buffer), nombre);
+
+      offset += 30 + nombre.length + tam;
+    });
+
+    var tamCentral = central.reduce(function (a, b) { return a + b.length; }, 0);
+    var fin = new DataView(new ArrayBuffer(22));
+    fin.setUint32(0, 0x06054b50, true);
+    fin.setUint16(4, 0, true);
+    fin.setUint16(6, 0, true);
+    fin.setUint16(8, files.length, true);
+    fin.setUint16(10, files.length, true);
+    fin.setUint32(12, tamCentral, true);
+    fin.setUint32(16, offset, true);
+    fin.setUint16(20, 0, true);
+
+    return new Blob(partes.concat(central, [new Uint8Array(fin.buffer)]), {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    });
+  }
+
+  function construirXLSX(filas, est) {
+    var encabezados = ["usuario", "fecha", "pregunta", "enunciado", "respuesta_elegida", "respuesta_correcta", "correcta"];
+    var rows = [];
+    rows.push('<row r="1">' + encabezados.map(function (h, i) {
+      return '<c r="' + columna(i + 1) + '1" s="1" t="inlineStr"><is><t>' + xmlEscape(h) + '</t></is></c>';
+    }).join("") + '</row>');
+
+    filas.forEach(function (r, idx) {
+      var rowNum = idx + 2;
+      var valores = [r.usuario, r.fecha, Number(r.pregunta), r.enunciado, r.respuestaElegida, r.respuestaCorrecta, r.correcta ? 1 : 0];
+      var celdas = valores.map(function (v, ci) {
+        var ref = columna(ci + 1) + rowNum;
+        if (typeof v === "number") {
+          return '<c r="' + ref + '" s="2"><v>' + v + '</v></c>';
+        }
+        return '<c r="' + ref + '" s="2" t="inlineStr"><is><t xml:space="preserve">' + xmlEscape(v) + '</t></is></c>';
+      }).join("");
+      rows.push('<row r="' + rowNum + '">' + celdas + '</row>');
+    });
+
+    var sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<cols>' +
+      '<col min="1" max="1" width="10" customWidth="1"/>' +
+      '<col min="2" max="2" width="12" customWidth="1"/>' +
+      '<col min="3" max="3" width="10" customWidth="1"/>' +
+      '<col min="4" max="4" width="60" customWidth="1"/>' +
+      '<col min="5" max="5" width="40" customWidth="1"/>' +
+      '<col min="6" max="6" width="40" customWidth="1"/>' +
+      '<col min="7" max="7" width="10" customWidth="1"/>' +
+      '</cols>' +
+      '<sheetData>' + rows.join("") + '</sheetData>' +
+      '</worksheet>';
+
+    var rowsEst = [];
+    var numFilaEst = 0;
+    function agregarFilaEst(celdas, encabezado) {
+      numFilaEst += 1;
+      rowsEst.push('<row r="' + numFilaEst + '">' + celdas.map(function (v, ci) {
+        var ref = columna(ci + 1) + numFilaEst;
+        var estilo = encabezado ? 1 : 2;
+        if (typeof v === "number" && isFinite(v)) {
+          return '<c r="' + ref + '" s="' + estilo + '"><v>' + v + '</v></c>';
+        }
+        return '<c r="' + ref + '" s="' + estilo + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEscape(v) + '</t></is></c>';
+      }).join("") + '</row>');
+    }
+
+    agregarFilaEst(["Indicador", "Valor"], true);
+    agregarFilaEst(["Usuario", est.usuario]);
+    agregarFilaEst(["Fecha", est.fecha]);
+    agregarFilaEst(["Aciertos de este intento", est.aciertos]);
+    agregarFilaEst(["Total de preguntas", est.total]);
+    agregarFilaEst(["Porcentaje de aciertos", Math.round(est.porcentaje)]);
+    agregarFilaEst(["Meta (%)", est.meta]);
+    agregarFilaEst(["Estado frente a la meta", est.estado]);
+    agregarFilaEst(["Intentos registrados", est.intentos]);
+    agregarFilaEst(["Promedio del grupo (%)", Number(est.promedio.toFixed(1))]);
+    agregarFilaEst(["Pregunta", "Enunciado", "Tu resultado (1 = correcta)", "Aciertos acumulados", "Intentos", "% acumulado"], true);
+    est.preguntas.forEach(function (p, i) {
+      agregarFilaEst([p.numero, p.enunciado, filas[i].correcta ? 1 : 0, p.aciertos, p.intentos, Number(p.pct.toFixed(1))]);
+    });
+
+    var sheet2Xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<cols>' +
+      '<col min="1" max="1" width="30" customWidth="1"/>' +
+      '<col min="2" max="2" width="60" customWidth="1"/>' +
+      '<col min="3" max="3" width="24" customWidth="1"/>' +
+      '<col min="4" max="4" width="20" customWidth="1"/>' +
+      '<col min="5" max="5" width="12" customWidth="1"/>' +
+      '<col min="6" max="6" width="20" customWidth="1"/>' +
+      '</cols>' +
+      '<sheetData>' + rowsEst.join("") + '</sheetData>' +
+      '</worksheet>';
+
+    var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<fonts count="2">' +
+      '<font><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
+      '<font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
+      '</fonts>' +
+      '<fills count="3">' +
+      '<fill><patternFill patternType="none"/></fill>' +
+      '<fill><patternFill patternType="gray125"/></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFE7EDF6"/><bgColor indexed="64"/></patternFill></fill>' +
+      '</fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="3">' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+      '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+      '</cellXfs>' +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+      '</styleSheet>';
+
+    var workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<sheets><sheet name="Resultados" sheetId="1" r:id="rId1"/><sheet name="Estadisticas" sheetId="2" r:id="rId2"/></sheets>' +
+      '</workbook>';
+
+    var workbookRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>' +
+      '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      '</Relationships>';
+
+    var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+      '</Relationships>';
+
+    var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+      '</Types>';
+
+    var enc = new TextEncoder();
+    return zip([
+      { name: "[Content_Types].xml", data: enc.encode(contentTypes) },
+      { name: "_rels/.rels", data: enc.encode(rels) },
+      { name: "xl/workbook.xml", data: enc.encode(workbookXml) },
+      { name: "xl/_rels/workbook.xml.rels", data: enc.encode(workbookRels) },
+      { name: "xl/styles.xml", data: enc.encode(stylesXml) },
+      { name: "xl/worksheets/sheet1.xml", data: enc.encode(sheetXml) },
+      { name: "xl/worksheets/sheet2.xml", data: enc.encode(sheet2Xml) }
+    ]);
+  }
+
+  function finalizar(evento) {
+    if (evento) evento.preventDefault();
+    limpiarError();
+
+    var codigo = inputCodigo.value.trim().toUpperCase();
+    if (!codigo) {
+      mostrarError("Ingresa tu código de participante (por ejemplo, U01) antes de finalizar.");
+      inputCodigo.focus();
+      return;
+    }
+    if (!/^[A-Z0-9-]{2,20}$/.test(codigo)) {
+      mostrarError("Ingresa solo tu código de participante (letras, números o guion; por ejemplo, U01), sin nombres, DNI ni correos.");
+      inputCodigo.focus();
+      return;
+    }
+    inputCodigo.value = codigo;
+
+    var sinResponder = [];
+    preguntas.forEach(function (fieldset, i) {
+      if (!fieldset.querySelector('input[type="radio"]:checked')) {
+        sinResponder.push(i + 1);
+      }
+    });
+    if (sinResponder.length) {
+      mostrarError("Responde todas las preguntas antes de finalizar. Falta responder: " + sinResponder.join(", ") + ".");
+      var primero = preguntas[sinResponder[0] - 1].querySelector('input[type="radio"]');
+      if (primero) primero.focus();
+      return;
+    }
+
+    var aciertos = 0;
+    var fecha = fechaLocalISO();
+    var resultados = [];
+
+    preguntas.forEach(function (fieldset) {
+      var nombre = fieldset.querySelector('input[type="radio"]').name;
+      var elegido = fieldset.querySelector('input[type="radio"]:checked');
+      var correcto = fieldset.querySelector('input[type="radio"][data-correct="true"]');
+      var enunciado = fieldset.querySelector("legend").textContent.trim().replace(/^\d+\.\s*/, "");
+      var esCorrecta = elegido.getAttribute("data-correct") === "true";
+      var info = EXPLICACIONES[nombre] || {
+        correcta: textoOpcion(correcto),
+        explica: "Respuesta correcta: " + textoOpcion(correcto) + "."
+      };
+
+      if (esCorrecta) aciertos += 1;
+
+      fieldset.querySelectorAll(".opcion").forEach(function (label) {
+        label.classList.remove("es-correcta", "es-elegida-mal");
+        var input = label.querySelector("input");
+        if (input === correcto) label.classList.add("es-correcta");
+        if (input === elegido && !esCorrecta) label.classList.add("es-elegida-mal");
+        input.disabled = true;
+      });
+
+      var retro = fieldset.querySelector(".retro");
+      retro.className = "retro " + (esCorrecta ? "es-ok" : "es-no");
+      retro.innerHTML = "";
+      var pEstado = document.createElement("p");
+      pEstado.className = "retro-estado";
+      pEstado.innerHTML = (esCorrecta ? '<span aria-hidden="true">✓</span> Correcta' : '<span aria-hidden="true">✗</span> Incorrecta');
+      var pCorrecta = document.createElement("p");
+      pCorrecta.className = "retro-correcta";
+      pCorrecta.innerHTML = "Respuesta correcta: <strong>" + info.correcta + "</strong>";
+      var pExplica = document.createElement("p");
+      pExplica.textContent = "¿Por qué? " + info.explica;
+      retro.appendChild(pEstado);
+      retro.appendChild(pCorrecta);
+      retro.appendChild(pExplica);
+      retro.hidden = false;
+
+      resultados.push({
+        usuario: codigo,
+        fecha: fecha,
+        pregunta: fieldset.getAttribute("data-pregunta"),
+        enunciado: enunciado,
+        respuestaElegida: textoOpcion(elegido),
+        respuestaCorrecta: info.correcta,
+        correcta: esCorrecta
+      });
+    });
+
+    var total = preguntas.length;
+    var porcentaje = Math.round((aciertos / total) * 100);
+
+    var registro = {
+      usuario: codigo,
+      fecha: fecha,
+      aciertos: aciertos,
+      total: total,
+      porcentaje: porcentaje,
+      respuestas: resultados.map(function (r) {
+        return { pregunta: Number(r.pregunta), correcta: r.correcta };
+      })
+    };
+    historial.push(registro);
+    guardarHistorial();
+
+    inputCodigo.disabled = true;
+    resumenPuntaje.textContent = "Obtuviste " + aciertos + " de " + total + " aciertos (" + porcentaje + " %).";
+    resumenDetalle.textContent = aciertos === total
+      ? "¡Excelente! Respondiste correctamente todas las preguntas."
+      : "Revisa la retroalimentación de cada pregunta para reforzar lo aprendido. Puedes pulsar «Reiniciar» para intentarlo de nuevo.";
+    resumen.hidden = false;
+
+    ultimosResultados = { usuario: codigo, fecha: fecha, filas: resultados, registro: registro };
+    btnDescargar.disabled = false;
+
+    renderEstadisticas(registro, resultados);
+
+    resumen.focus();
+  }
+
+  function descargarExcel() {
+    if (!ultimosResultados) return;
+    var est = datosEstadisticos(ultimosResultados.registro, ultimosResultados.filas);
+    var blob = construirXLSX(ultimosResultados.filas, est);
+    var url = URL.createObjectURL(blob);
+    var enlace = document.createElement("a");
+    enlace.href = url;
+    enlace.download = "resultados_autoevaluacion_" + ultimosResultados.usuario + "_" + ultimosResultados.fecha + ".xlsx";
+    document.body.appendChild(enlace);
+    enlace.click();
+    document.body.removeChild(enlace);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function reiniciar(enfocar) {
+    form.reset();
+    limpiarError();
+    inputCodigo.disabled = false;
+    preguntas.forEach(function (fieldset) {
+      fieldset.querySelectorAll("input").forEach(function (input) { input.disabled = false; });
+      fieldset.querySelectorAll(".opcion").forEach(function (label) {
+        label.classList.remove("es-correcta", "es-elegida-mal");
+      });
+      var retro = fieldset.querySelector(".retro");
+      retro.hidden = true;
+      retro.textContent = "";
+      retro.className = "retro";
+    });
+    resumen.hidden = true;
+    resumenPuntaje.textContent = "";
+    resumenDetalle.textContent = "";
+    estadisticas.hidden = true;
+    scorecards.innerHTML = "";
+    graficaMeta.innerHTML = "";
+    graficaPreguntas.innerHTML = "";
+    tablaEstadisticas.innerHTML = "";
+    estadoHistorial.textContent = "";
+    ultimosResultados = null;
+    btnDescargar.disabled = true;
+    if (enfocar !== false) {
+      inputCodigo.focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  form.addEventListener("submit", finalizar);
+  btnReiniciar.addEventListener("click", function () { reiniciar(true); });
+  btnDescargar.addEventListener("click", descargarExcel);
+  btnBorrarHistorial.addEventListener("click", borrarHistorialEstadistico);
+
+  form.addEventListener("input", function () {
+    if (!mensajeError.hidden) limpiarError();
+  });
+
+  reiniciar(false);
+  window.addEventListener("pageshow", function () {
+    reiniciar(false);
+  });
+})();
+</script>
+</body>
+</html>

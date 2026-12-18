@@ -1,0 +1,3312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Manual del participante del ecosistema multimedia interactivo Herramientas Digitales para Profesores. Versión 1.0, accesible WCAG 2.2 AA.">
+<title>Manual del participante · Herramientas Digitales para Profesores (v1.0)</title>
+<style>
+:root {
+  --azul: #1F3A68;
+  --azul-oscuro: #142A4F;
+  --azul-100: #E9EEF6;
+  --fondo: #F6F8FB;
+  --blanco: #ffffff;
+  --ambar: #B45309;
+  --ambar-100: #fdf1e3;
+  --ambar-borde: #e6b98a;
+  --ambar-texto: #7c3a06;
+  --titulo: #A16207;
+  --exito-fondo: #FFF6C2;
+  --exito-borde: #D9B93C;
+  --exito-texto: #5A4300;
+  --texto: #1B2433;
+  --muted: #4A5668;
+  --borde: #C9D4E3;
+  --radio: 14px;
+  --sombra: 0 1px 2px rgba(31, 58, 104, .08), 0 10px 24px rgba(31, 58, 104, .06);
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { max-width: 100%; }
+
+a { color: var(--azul); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.cabecera :focus-visible, .pie :focus-visible { outline-color: #ffffff; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: .75rem;
+  top: .75rem;
+  z-index: 100;
+  transform: translateY(-220%);
+  background: var(--blanco);
+  color: var(--azul);
+  padding: .75rem 1rem;
+  border: 2px solid var(--azul);
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { transform: none; }
+
+.contenedor {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 1.75rem);
+}
+
+.cabecera {
+  background: linear-gradient(135deg, #142A4F 0%, #1F3A68 55%, #2A4E86 100%);
+  color: #ffffff;
+  padding-block: 1.15rem;
+}
+
+.cabecera-inner {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.marca { min-width: 0; text-align: center; }
+
+.marca-supra {
+  margin: 0;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #C9DAF2;
+}
+
+.marca-titulo {
+  margin: .2rem 0;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.marca-sub {
+  margin: 0;
+  font-size: .9rem;
+  color: #DEE9F8;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .55rem .95rem;
+  border: 2px solid var(--azul);
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--azul);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--azul-100); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-primario { background: var(--azul); color: #ffffff; }
+.btn-primario:hover { background: var(--azul-oscuro); }
+.btn-claro { background: transparent; color: #ffffff; border-color: #ffffff; }
+.btn-claro:hover { background: rgba(255, 255, 255, .14); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.25rem 2rem;
+}
+
+.indice-lateral { display: none; }
+
+.indice-caja {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: .9rem;
+  box-shadow: var(--sombra);
+}
+
+.indice-caja > h2 {
+  margin: 0 0 .5rem;
+  padding-inline: .5rem;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.indice-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .12rem;
+}
+
+.indice-enlace {
+  display: grid;
+  grid-template-columns: 1.55rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: .55rem;
+  row-gap: .15rem;
+  min-height: 44px;
+  padding: .5rem .55rem;
+  border-left: 4px solid transparent;
+  border-radius: 8px;
+  color: var(--texto);
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.indice-enlace:hover { background: var(--azul-100); color: var(--azul); }
+.indice-enlace[aria-current="page"] {
+  background: var(--azul-100);
+  color: var(--azul);
+  border-left-color: var(--azul);
+}
+
+.indice-num {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.indice-texto { grid-column: 2; grid-row: 1; min-width: 0; }
+
+.visitada {
+  display: inline-flex;
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  align-items: center;
+  gap: .2rem;
+  padding: .04rem .4rem;
+  border: 1px solid #A9C0E0;
+  border-radius: 999px;
+  background: var(--azul-100);
+  color: var(--azul);
+  font-size: .72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.panel-progreso {
+  margin-bottom: 1rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.progreso-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .3rem 1rem;
+  margin-bottom: .5rem;
+}
+
+.progreso-pos { font-weight: 800; color: var(--azul); }
+.progreso-txt { font-size: .9rem; color: var(--muted); }
+
+.barra {
+  height: 12px;
+  border-radius: 999px;
+  background: #DCE5F1;
+  overflow: hidden;
+}
+.barra > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--azul);
+  transition: width .25s ease;
+}
+
+.seccion {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+  scroll-margin-top: 1rem;
+}
+
+.seccion p,
+.seccion li {
+  text-align: justify;
+  overflow-wrap: break-word;
+}
+
+.cabecera-seccion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: .9rem;
+  border-bottom: 2px solid var(--azul-100);
+}
+
+.seccion-kicker {
+  margin: 0;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ambar);
+}
+
+.seccion h2 {
+  margin: .2rem 0 0;
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  line-height: 1.2;
+  color: var(--titulo);
+}
+
+.estado-visita {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin: .2rem 0 0;
+  padding: .22rem .65rem;
+  border: 1px solid #A9C0E0;
+  border-radius: 999px;
+  background: var(--azul-100);
+  color: var(--azul);
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.objetivo {
+  margin: 0 0 .75rem;
+  padding: .7rem .9rem;
+  border-left: 5px solid var(--azul);
+  border-radius: 8px;
+  background: var(--azul-100);
+  color: var(--texto);
+}
+.objetivo strong { color: var(--azul); }
+
+.bloque-contenido,
+.ficha-ejemplo,
+.alerta-error,
+.actividad-corta {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+
+.bloque-contenido { background: var(--blanco); }
+.ficha-ejemplo { background: #F6F8FB; }
+.alerta-error { background: var(--ambar-100); border-left: 5px solid var(--ambar); border-color: var(--ambar-borde); }
+.actividad-corta { background: #EDF2F9; border-left: 5px solid var(--azul); }
+
+.bloque-contenido h3,
+.ficha-ejemplo h3,
+.actividad-corta h3,
+.componente h3 {
+  margin: 0 0 .5rem;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  color: var(--titulo);
+}
+
+.alerta-error strong { color: var(--ambar-texto); }
+.alerta-error p, .actividad-corta p { margin: 0; }
+
+.espacio {
+  margin: 0;
+  padding: .9rem;
+  border: 2px dashed #A9C0E0;
+  border-radius: 8px;
+  background: #EFF4FA;
+  color: #344253;
+  font-weight: 600;
+}
+
+.ficha-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: .6rem;
+  margin: .75rem 0 0;
+  padding: 0;
+}
+.ficha-datos > div {
+  padding: .55rem .7rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--blanco);
+}
+.ficha-datos dt {
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ficha-datos dd { margin: .15rem 0 0; font-weight: 600; }
+
+.ph {
+  padding: .04em .3em;
+  border-bottom: 2px dashed var(--ambar);
+  border-radius: 4px;
+  background: #fff3cd;
+  color: #5c3b00;
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.contexto {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+}
+.contexto h3 { margin: 0 0 .5rem; font-size: 1.08rem; color: var(--titulo); }
+.contexto-lista { margin: 0; padding-left: 1.15rem; display: grid; gap: .35rem; font-size: .95rem; }
+.contexto-lista strong { color: var(--azul); }
+
+.tabla-wrap {
+  margin-top: .75rem;
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: .95rem; }
+caption {
+  caption-side: top;
+  padding: .7rem .85rem;
+  border-bottom: 1px solid var(--borde);
+  background: #EFF4FA;
+  color: var(--azul);
+  font-weight: 700;
+  text-align: left;
+}
+th, td { padding: .65rem .8rem; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+thead th { background: var(--azul-100); color: var(--azul); font-size: .86rem; }
+tbody th { font-weight: 700; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .18rem .55rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.estado-ok { background: var(--azul-100); border-color: #A9C0E0; color: var(--azul); }
+.estado-mejora { background: var(--ambar-100); border-color: var(--ambar-borde); color: var(--ambar-texto); }
+.estado-pendiente { background: #ECF1F7; border-color: #C4D1E0; color: #344253; }
+
+.nota { margin-top: .6rem; font-size: .9rem; color: var(--muted); }
+
+.gate {
+  margin-top: 1rem;
+  padding: .9rem 1.1rem;
+  border: 2px solid var(--ambar);
+  border-radius: 10px;
+  background: var(--ambar-100);
+  color: var(--ambar-texto);
+}
+.gate p { margin: 0; }
+.gate strong { color: var(--ambar-texto); }
+
+.componente {
+  margin-top: 1.25rem;
+  padding: 1.1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+.componente-desc { margin: 0 0 .8rem; font-size: .95rem; color: var(--muted); }
+
+.lista-cotejo { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.criterio {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .55rem .7rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--blanco);
+  cursor: pointer;
+  font-size: .95rem;
+}
+.criterio:hover { background: #F1F6FB; }
+.criterio input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: .1rem 0 0;
+  accent-color: var(--azul);
+}
+.criterio input:focus-visible { outline-offset: 2px; }
+
+.contador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin: .85rem 0 .5rem;
+  padding: .7rem .9rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #EFF4FA;
+  color: var(--azul);
+  font-weight: 700;
+}
+
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+
+.calculadora {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: .75rem;
+}
+.campo { display: flex; flex-direction: column; gap: .3rem; }
+.campo label { font-size: .95rem; font-weight: 700; color: var(--azul); }
+.campo input {
+  width: 100%;
+  min-height: 44px;
+  padding: .5rem .6rem;
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+  background: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+}
+.campo input:focus-visible { border-color: var(--azul); }
+.ayuda { margin: .6rem 0 0; font-size: .88rem; color: var(--muted); }
+
+.resultado {
+  margin-top: .9rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #EFF4FA;
+}
+.resultado strong { display: block; color: var(--azul); font-size: 1.05rem; }
+.resultado .detalle { margin: .25rem 0 0; font-size: .9rem; color: var(--muted); }
+.resultado .estado-calculo { margin: .45rem 0 0; font-weight: 700; color: var(--azul); }
+.resultado.alerta { background: var(--ambar-100); border-color: var(--ambar-borde); }
+.resultado.alerta strong, .resultado.alerta .estado-calculo { color: var(--ambar-texto); }
+
+.pregunta {
+  margin: .9rem 0 0;
+  padding: .9rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+}
+.pregunta legend {
+  padding: 0 .25rem;
+  color: var(--azul);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.opciones { display: grid; gap: .45rem; margin-top: .5rem; }
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  min-height: 44px;
+  padding: .55rem .7rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--blanco);
+  cursor: pointer;
+  font-size: .95rem;
+}
+.opcion:hover { background: #F1F6FB; }
+.opcion input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: .1rem 0 0;
+  accent-color: var(--azul);
+}
+.opcion input:focus-visible { outline-offset: 2px; }
+.opcion.seleccionada { border-color: var(--azul); background: var(--azul-100); }
+
+.retroalimentacion {
+  margin: .6rem 0 0;
+  padding: .6rem .75rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.retroalimentacion:empty { display: none; }
+.retroalimentacion.ok { background: var(--exito-fondo); border-color: var(--exito-borde); color: var(--exito-texto); }
+.retroalimentacion.no { background: var(--ambar-100); border-color: var(--ambar-borde); color: var(--ambar-texto); }
+
+.puntaje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  margin-top: .9rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #EFF4FA;
+}
+.puntaje strong { color: var(--azul); }
+.puntaje span { font-size: .9rem; color: var(--muted); }
+
+.pregunta-corta { margin: 0 0 .6rem; font-weight: 600; }
+.opciones-quiz { display: grid; gap: .5rem; }
+.btn-opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  width: 100%;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.btn-opcion:hover { background: #F1F6FB; }
+.btn-opcion[aria-pressed="true"] { border-color: var(--azul); background: var(--azul-100); }
+.opcion-letra {
+  flex: none;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--azul-100);
+  color: var(--azul);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.retro-mini {
+  margin: .6rem 0 0;
+  padding: .6rem .75rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.retro-mini:empty { display: none; }
+.retro-mini.ok { background: var(--exito-fondo); border-color: var(--exito-borde); color: var(--exito-texto); }
+.retro-mini.no { background: var(--ambar-100); border-color: var(--ambar-borde); color: var(--ambar-texto); }
+.actividad-corta .pregunta-corta { margin: 0 0 .6rem; }
+
+.nav-pasos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.25rem;
+}
+.nav-pasos .btn { flex: 1 1 120px; }
+
+dialog {
+  width: min(560px, 92vw);
+  max-height: 85vh;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--blanco);
+  color: var(--texto);
+  box-shadow: 0 24px 60px rgba(31, 58, 104, .35);
+}
+dialog::backdrop { background: rgba(20, 42, 79, .62); }
+dialog[open] { display: block; }
+
+.swal {
+  width: min(430px, 92vw);
+  max-height: none;
+  overflow: hidden;
+  border-radius: 22px;
+}
+.swal[open] { animation: swal-entrada .22s ease-out; }
+body.swal-abierto { overflow: hidden; }
+@keyframes swal-entrada {
+  from { opacity: 0; transform: translateY(10px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.swal-caja {
+  max-height: 85vh;
+  overflow: auto;
+  padding: 1.4rem 1.25rem 1.2rem;
+  text-align: center;
+}
+.swal-icono {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto .8rem;
+  display: grid;
+  place-items: center;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.swal-success .swal-icono { background: var(--exito-fondo); border-color: var(--exito-borde); color: var(--exito-texto); }
+.swal-warning .swal-icono { background: var(--ambar-100); border-color: var(--ambar-borde); color: var(--ambar-texto); }
+.swal-info .swal-icono { background: #EFF4FA; border-color: var(--borde); color: var(--azul); }
+.swal h2 { margin: 0 0 .45rem; font-size: 1.35rem; line-height: 1.2; color: var(--titulo); }
+.swal-texto { margin: 0; color: var(--texto); }
+.swal-pista {
+  margin: .9rem 0 0;
+  padding: .7rem .8rem;
+  border-left: 4px solid var(--azul);
+  border-radius: 0 8px 8px 0;
+  background: #EFF4FA;
+  color: #344253;
+  font-size: .9rem;
+  text-align: left;
+}
+.swal-warning .swal-pista {
+  border-left-color: var(--ambar);
+  background: var(--ambar-100);
+  color: var(--ambar-texto);
+}
+.swal-success .swal-pista {
+  border-left-color: var(--exito-borde);
+  background: var(--exito-fondo);
+  color: var(--exito-texto);
+}
+.swal-botones { display: grid; gap: .55rem; margin-top: 1.15rem; }
+.swal-btn {
+  min-height: 48px;
+  padding: .6rem .9rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.swal-btn-verde { background: var(--azul); color: #ffffff; }
+.swal-btn-verde:hover { background: var(--azul-oscuro); }
+.swal-btn-ambar { background: var(--ambar); color: #ffffff; }
+.swal-btn-ambar:hover { background: #92400e; }
+.swal-btn-blanco { background: #ffffff; color: var(--azul); border-color: var(--borde); }
+.swal-btn-blanco:hover { background: var(--azul-100); }
+@media (min-width: 420px) {
+  .swal-botones { grid-template-columns: 1fr 1fr; }
+  .swal-botones .swal-btn:only-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swal[open] { animation: none; }
+}
+
+.dialogo-cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--borde);
+  background: var(--blanco);
+}
+.dialogo-cabecera h2 { margin: 0; font-size: 1.15rem; color: var(--titulo); }
+.dialogo-cuerpo { max-height: calc(85vh - 76px); overflow: auto; padding: .75rem 1.1rem 1.25rem; }
+
+.pie {
+  margin-top: 1rem;
+  padding-block: 1.5rem;
+  background: var(--azul);
+  color: #DCE6F5;
+}
+.pie p { margin: .25rem 0; font-size: .9rem; }
+.pie strong { color: #ffffff; }
+.pie a { display: inline-flex; align-items: center; min-height: 44px; color: #ffffff; font-weight: 600; }
+.pie .separador { margin-inline: .4rem; opacity: .65; }
+.pie-decl { font-style: italic; }
+
+@media (min-width: 900px) {
+  .cabecera-inner { position: relative; flex-direction: row; }
+  .cabecera-inner > .btn {
+    position: absolute;
+    right: clamp(1rem, 3vw, 1.75rem);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .layout {
+    grid-template-columns: 272px minmax(0, 1fr);
+    align-items: start;
+    padding-block: 1.5rem 2.5rem;
+  }
+  .indice-lateral {
+    display: block;
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .cabecera-inner { align-items: center; }
+  .cabecera-inner .btn { width: 100%; }
+  .nav-pasos .btn { flex-basis: 100%; }
+  .progreso-fila { display: block; }
+  .progreso-txt { display: block; margin-top: .15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Cuestionario integrado (sección 1) */
+.cq {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--azul);
+  border-radius: 10px;
+  background: #EDF2F9;
+}
+.cq > h3 { margin: 0 0 .35rem; font-size: 1.08rem; line-height: 1.35; color: var(--titulo); }
+.cq-intro { margin: 0 0 .85rem; font-size: .95rem; }
+.cq-campo { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .9rem; }
+.cq-campo label { font-weight: 700; color: var(--azul); font-size: .95rem; }
+.cq-campo input {
+  width: 100%;
+  max-width: 300px;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+  background: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+}
+.cq-campo input:focus-visible { border-color: var(--azul); }
+.cq-ayuda { margin: 0; font-size: .88rem; color: var(--muted); }
+.cq-error {
+  margin: 0 0 .85rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--ambar-borde);
+  border-left: 5px solid var(--ambar);
+  border-radius: 8px;
+  background: var(--ambar-100);
+  color: var(--ambar-texto);
+  font-weight: 700;
+}
+.cq-pregunta {
+  min-width: 0;
+  margin: 0 0 .8rem;
+  padding: .85rem .95rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+}
+.cq-pregunta legend {
+  padding: 0 .25rem;
+  color: var(--azul);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.cq-opciones { display: grid; gap: .45rem; margin-top: .5rem; }
+.cq-opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  min-height: 44px;
+  padding: .55rem .7rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--blanco);
+  cursor: pointer;
+  font-size: .95rem;
+}
+.cq-opcion:hover { background: #F1F6FB; }
+.cq-opcion input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: .12rem 0 0;
+  accent-color: var(--azul);
+}
+.cq-opcion input:focus-visible { outline-offset: 2px; }
+.cq-opcion.es-correcta { border-color: var(--exito-borde); background: var(--exito-fondo); }
+.cq-opcion.es-elegida-mal { border-color: var(--ambar); background: var(--ambar-100); }
+.cq-retro {
+  margin: .65rem 0 0;
+  padding: .65rem .8rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: .92rem;
+}
+.cq-retro.es-ok { background: var(--exito-fondo); border-color: var(--exito-borde); color: var(--exito-texto); }
+.cq-retro.es-no { background: var(--ambar-100); border-color: var(--ambar-borde); color: var(--ambar-texto); }
+.cq-retro p { margin: 0 0 .25rem; text-align: left; }
+.cq-retro p:last-child { margin-bottom: 0; }
+.cq-retro .cq-estado { font-weight: 800; }
+.cq-resumen {
+  margin-top: 1rem;
+  padding: .9rem 1rem;
+  border: 2px solid var(--azul);
+  border-radius: 10px;
+  background: var(--azul-100);
+}
+.cq-resumen h4 { margin: 0 0 .3rem; font-size: 1.05rem; color: var(--azul); }
+.cq-resumen .cq-puntaje { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--azul); }
+.cq-resumen .cq-detalle { margin: .25rem 0 0; color: var(--texto); font-size: .93rem; }
+.cq-acciones { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+.btn-ambar { background: var(--ambar); border-color: var(--ambar); color: #ffffff; }
+.btn-ambar:hover { background: #92400e; border-color: #92400e; }
+.cq-nota-csv { margin: .6rem 0 0; font-size: .86rem; color: var(--muted); }
+
+.cq-estadisticas {
+  margin-top: 1rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+}
+.cq-estadisticas > h4 { margin: 0 0 .3rem; font-size: 1.05rem; color: var(--azul); }
+.cq-estadisticas h5 { margin: 1rem 0 .35rem; font-size: .97rem; color: var(--azul); }
+.cq-estadisticas-nota { margin: 0 0 .6rem; font-size: .88rem; color: var(--muted); }
+.cq-scorecards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: .6rem;
+  margin: .4rem 0 .25rem;
+}
+.cq-score {
+  padding: .65rem .75rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--fondo);
+}
+.cq-score-valor {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--azul);
+}
+.cq-score-etiqueta { display: block; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.cq-score-ok { border-color: var(--exito-borde); background: var(--exito-fondo); }
+.cq-score-ok .cq-score-valor { color: var(--exito-texto); }
+.cq-score-alerta { border-color: var(--ambar-borde); background: var(--ambar-100); }
+.cq-score-alerta .cq-score-valor { color: var(--ambar-texto); }
+.cq-grafica-leyenda { margin: 0 0 .45rem; font-size: .85rem; color: var(--muted); }
+.cq-barras { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.cq-barras li {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr auto;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  font-size: .88rem;
+}
+.cq-barra-etiqueta { font-weight: 700; color: var(--azul); }
+.cq-barra-pista { position: relative; height: 1.05rem; border-radius: 999px; background: var(--azul-100); }
+.cq-barra-relleno { display: block; height: 100%; border-radius: 999px; background: var(--azul); }
+.cq-barra-ok { background: #2F7D32; }
+.cq-barra-media { background: var(--ambar); }
+.cq-barra-baja { background: #B42318; }
+.cq-barra-linea-meta {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 80%;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--azul-oscuro);
+}
+.cq-barra-valor {
+  font-weight: 700;
+  font-size: .82rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto);
+}
+.cq-tabla-scroll { overflow-x: auto; margin-top: .5rem; }
+.cq-tabla-estadisticas {
+  width: 100%;
+  min-width: 560px;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: .86rem;
+  background: var(--blanco);
+}
+.cq-tabla-estadisticas caption {
+  padding-bottom: .35rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--azul);
+}
+.cq-tabla-estadisticas th,
+.cq-tabla-estadisticas td {
+  padding: .45rem .5rem;
+  border: 0;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  vertical-align: top;
+  background: transparent;
+}
+.cq-tabla-estadisticas thead th {
+  background: var(--azul-100);
+  color: var(--azul);
+  font-size: .8rem;
+}
+.cq-tabla-estadisticas .cq-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cq-celda-ok { color: var(--exito-texto); font-weight: 700; }
+.cq-celda-no { color: var(--ambar-texto); font-weight: 700; }
+.cq-acciones-estadisticas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin-top: .85rem;
+}
+.cq-estado-historial { margin: 0; font-size: .86rem; color: var(--muted); }
+
+/* Galería de infografías (sección 3) */
+.galeria-infografias {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+}
+.galeria-infografias h3 { margin: 0 0 .35rem; font-size: 1.08rem; line-height: 1.35; color: var(--titulo); }
+.galeria-intro { margin: 0 0 .85rem; font-size: .95rem; }
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.galeria-grid figure {
+  margin: 0;
+  padding: .6rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #F6F8FB;
+}
+.galeria-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--blanco);
+}
+.galeria-grid figcaption { margin-top: .5rem; font-size: .93rem; font-weight: 700; color: var(--azul); line-height: 1.4; }
+
+@media print {
+  body { background: #ffffff; font-size: 11pt; line-height: 1.45; }
+  .cq-acciones, .cq-nota-csv { display: none !important; }
+  .indice-lateral, .panel-progreso, .nav-pasos, .btn, dialog, .skip-link { display: none !important; }
+  .cabecera {
+    display: block !important;
+    padding: 0 0 .75rem;
+    border-bottom: 2px solid #000000;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .marca-supra, .marca-titulo, .marca-sub { color: #000000 !important; }
+  .layout { display: block; padding: 0; }
+  .contenedor { max-width: none; padding: 0; }
+  .seccion[hidden] { display: block !important; }
+  .seccion {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    break-inside: avoid-page;
+  }
+  .estado-visita { display: none !important; }
+  .componente, .pregunta, .criterio, .galeria-grid figure { break-inside: avoid; }
+  .tabla-wrap { overflow: visible; }
+  table { min-width: 0; font-size: 10pt; }
+  a { color: #000000; text-decoration: none; }
+  .ph { background: #ffffff; }
+  .pie { background: #ffffff; color: #000000; border-top: 2px solid #000000; padding-top: 1rem; }
+  .pie p, .pie strong, .pie a { color: #000000; }
+}
+</style>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+<header class="cabecera">
+<div class="contenedor cabecera-inner">
+    <div class="marca">
+      <p class="marca-supra">UNSA · Maestría en Ciencias: Informática</p>
+      <h1 class="marca-titulo">Herramientas Digitales para Profesores</h1>
+      <p class="marca-sub">Manual del participante · Versión 1.0 · Grupo 1</p>
+    </div>
+    <button type="button" class="btn btn-claro" data-abrir-indice aria-haspopup="dialog" aria-controls="indiceDialog">Índice</button>
+  </div>
+</header>
+
+<div class="contenedor layout">
+
+  <aside class="indice-lateral" aria-labelledby="indiceLateralTitulo">
+    <div class="indice-caja">
+      <h2 id="indiceLateralTitulo">Índice del manual</h2>
+      <nav aria-label="Secciones del manual">
+        <ol class="indice-lista">
+          <li><a class="indice-enlace" href="#seccion-1" data-nav-target="seccion-1"><span class="indice-num" aria-hidden="true">01</span><span class="indice-texto">Inicio y arquitectura del ecosistema</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+          <li><a class="indice-enlace" href="#seccion-2" data-nav-target="seccion-2"><span class="indice-num" aria-hidden="true">02</span><span class="indice-texto">Organización en Google Classroom</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+          <li><a class="indice-enlace" href="#seccion-3" data-nav-target="seccion-3"><span class="indice-num" aria-hidden="true">03</span><span class="indice-texto">Diseño de infografías y PDF</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+          <li><a class="indice-enlace" href="#seccion-4" data-nav-target="seccion-4"><span class="indice-num" aria-hidden="true">04</span><span class="indice-texto">Producción de videos educativos subtitulados</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+          <li><a class="indice-enlace" href="#seccion-5" data-nav-target="seccion-5"><span class="indice-num" aria-hidden="true">05</span><span class="indice-texto">Videos interactivos en Lumi / H5P</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+          <li><a class="indice-enlace" href="#seccion-6" data-nav-target="seccion-6"><span class="indice-num" aria-hidden="true">06</span><span class="indice-texto">Infografías interactivas (Image Hotspots)</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+          <li><a class="indice-enlace" href="#seccion-7" data-nav-target="seccion-7"><span class="indice-num" aria-hidden="true">07</span><span class="indice-texto">Evaluación formativa, accesibilidad y licencias</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+          <li><a class="indice-enlace" href="#seccion-8" data-nav-target="seccion-8"><span class="indice-num" aria-hidden="true">08</span><span class="indice-texto">Lo que nos enseñó el piloto</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+          <li><a class="indice-enlace" href="#seccion-9" data-nav-target="seccion-9"><span class="indice-num" aria-hidden="true">09</span><span class="indice-texto">Herramientas prácticas y autoevaluación docente</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </aside>
+
+  <main id="contenido" tabindex="-1">
+
+    <div class="panel-progreso" aria-label="Progreso del recorrido">
+      <div class="progreso-fila">
+        <span class="progreso-pos" id="posicionActual">Sección 1 de 9</span>
+        <span class="progreso-txt" id="progresoTxt" aria-live="polite">1 de 9 secciones visitadas (11 %)</span>
+      </div>
+      <div class="barra" id="progresoBarra" role="progressbar" aria-label="Progreso del recorrido por las secciones" aria-valuemin="0" aria-valuemax="9" aria-valuenow="1" aria-valuetext="1 de 9 secciones visitadas (11 %)">
+        <span id="progresoFill" style="width: 11%"></span>
+      </div>
+    </div>
+
+    <section class="seccion" id="seccion-1" aria-labelledby="titulo-1">
+      <div class="cabecera-seccion">
+        <div>
+          <p class="seccion-kicker">Sección 1 de 9</p>
+          <h2 id="titulo-1" tabindex="-1">Inicio y arquitectura del ecosistema</h2>
+        </div>
+        <p class="estado-visita" hidden><span aria-hidden="true">✓</span> Visitada</p>
+      </div>
+      <p class="objetivo"><strong>Objetivo:</strong> reconocer la arquitectura del ecosistema multimedia y su aporte a la capacitación docente en la selección de plataformas educativas.</p>
+
+      <div class="contexto">
+        <h3>Contexto del proyecto</h3>
+        <ul class="contexto-lista">
+          <li><strong>Proyecto:</strong> ecosistema multimedia interactivo de microaprendizaje para la capacitación docente en evaluación y selección técnica de plataformas educativas.</li>
+          <li><strong>Público:</strong> docentes de Educación Básica Regular de inicial, primaria y secundaria, sin institución específica.</li>
+          <li><strong>Modalidad:</strong> virtual, asincrónica y autogestionada; acceso desde computadora, laptop, tablet o celular.</li>
+          <li><strong>Entorno:</strong> Google Classroom con 1 módulo introductorio y 4 módulos temáticos: WhatsApp, Google Meet, Google Drive y Padlet (20 subtemas).</li>
+          <li><strong>Recursos:</strong> 20 infografías, 20 presentaciones, 5 videos subtitulados, 4 videos interactivos (RI-01 a RI-04), 2 infografías interactivas Image Hotspots (RI-05 y RI-06), 4 cuestionarios y 4 preguntas de reflexión.</li>
+        </ul>
+      </div>
+
+      <div class="bloque-contenido">
+        <h3>Explicación teórico-práctica</h3>
+        <p>El ecosistema reúne, en un solo entorno de Google Classroom, un módulo introductorio y cuatro módulos temáticos sobre WhatsApp, Google Meet, Google Drive y Padlet. Cada módulo desarrolla cinco subtemas con una secuencia común: infografía, presentación, video subtitulado, actividad interactiva y evaluación. Los recursos se producen con Canva, PowerPoint exportado a PDF, video MP4 subtitulado y Lumi/H5P (RI-01 a RI-06). Esta arquitectura permite que el docente avance a su ritmo, desde cualquier dispositivo, y reconozca cómo se articulan contenidos, prácticas y evaluación. Antes de empezar, ubica el aula virtual, revisa el módulo introductorio y comprueba que puedes abrir los enlaces y códigos QR. La organización es intencional: cada pieza cumple una función dentro del recorrido de microaprendizaje.</p>
+      </div>
+
+      <div class="ficha-ejemplo">
+        <h3>Ficha técnica del ecosistema</h3>
+        <dl class="ficha-datos">
+          <div><dt>Herramienta</dt><dd>Google Classroom, Canva, PowerPoint/PDF, video MP4 subtitulado y Lumi H5P (RI-01 a RI-06)</dd></div>
+          <div><dt>Formato</dt><dd>Ecosistema multimedia interactivo asincrónico</dd></div>
+          <div><dt>Duración / dimensiones</dt><dd>1 módulo introductorio + 4 módulos temáticos (20 subtemas)</dd></div>
+          <div><dt>Google Classroom / código</dt><dd>Google Classroom · Código de la clase: <strong>ljhk7k3e</strong></dd></div>
+        </dl>
+      </div>
+
+
+      <div class="cq" id="cqCuestionario">
+        <h3>Cuestionario de autoevaluación</h3>
+        <p class="cq-intro"><strong>Antes de empezar:</strong> ingresa solo tu <strong>código de participante</strong> (por ejemplo, U01). No escribas nombres, DNI, correos ni teléfonos. Responde las 10 preguntas y pulsa <strong>«Finalizar y ver respuestas»</strong>.</p>
+
+        <form id="cqForm" autocomplete="off" novalidate>
+          <div class="cq-campo">
+            <label for="cqCodigo">Código de participante</label>
+            <input type="text" id="cqCodigo" name="cqCodigo" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej.: U01" aria-describedby="cqAyuda" required>
+            <p class="cq-ayuda" id="cqAyuda">Solo tu código (letras y números), sin datos personales.</p>
+          </div>
+
+          <p class="cq-error" id="cqError" role="alert" hidden></p>
+
+          <fieldset class="cq-pregunta" data-cq-pregunta="1">
+            <legend>1. ¿Cuántos módulos temáticos integran el ecosistema y cuáles son?</legend>
+            <div class="cq-opciones">
+              <label class="cq-opcion"><input type="radio" name="cq-q1" value="a" data-correct="true"><span>4: WhatsApp, Google Meet, Google Drive y Padlet</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q1" value="b" data-correct="false"><span>1: solo Google Classroom</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q1" value="c" data-correct="false"><span>5: WhatsApp, Meet, Drive, Padlet y Canva</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q1" value="d" data-correct="false"><span>20: uno por cada subtema</span></label>
+            </div>
+            <div class="cq-retro" hidden></div>
+          </fieldset>
+
+          <fieldset class="cq-pregunta" data-cq-pregunta="2">
+            <legend>2. ¿Qué código de clase se usa para ingresar al aula virtual en Google Classroom?</legend>
+            <div class="cq-opciones">
+              <label class="cq-opcion"><input type="radio" name="cq-q2" value="a" data-correct="false"><span>classroom2026</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q2" value="b" data-correct="true"><span>ljhk7k3e</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q2" value="c" data-correct="false"><span>HDP-GRUPO1</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q2" value="d" data-correct="false"><span>No se necesita código</span></label>
+            </div>
+            <div class="cq-retro" hidden></div>
+          </fieldset>
+
+          <fieldset class="cq-pregunta" data-cq-pregunta="3">
+            <legend>3. ¿Qué recurso garantiza que un video educativo sea accesible sin depender del audio?</legend>
+            <div class="cq-opciones">
+              <label class="cq-opcion"><input type="radio" name="cq-q3" value="a" data-correct="true"><span>Subtítulos revisados y pistas VTT</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q3" value="b" data-correct="false"><span>Aumentar el volumen del audio</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q3" value="c" data-correct="false"><span>Agregar música de fondo</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q3" value="d" data-correct="false"><span>Transcripción automática sin revisión</span></label>
+            </div>
+            <div class="cq-retro" hidden></div>
+          </fieldset>
+
+          <fieldset class="cq-pregunta" data-cq-pregunta="4">
+            <legend>4. Según el piloto, ¿qué resultado quedó por debajo de la meta de 80 % y motivó el ajuste de la versión 1 a la versión 2?</legend>
+            <div class="cq-opciones">
+              <label class="cq-opcion"><input type="radio" name="cq-q4" value="a" data-correct="false"><span>Google Forms con 87,50 %</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q4" value="b" data-correct="true"><span>H5P con 60,83 %</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q4" value="c" data-correct="false"><span>Google Classroom con 95,00 %</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q4" value="d" data-correct="false"><span>Participación con 100,00 %</span></label>
+            </div>
+            <div class="cq-retro" hidden></div>
+          </fieldset>
+
+          <fieldset class="cq-pregunta" data-cq-pregunta="5">
+            <legend>5. ¿Bajo qué licencia se comparten los recursos del proyecto?</legend>
+            <div class="cq-opciones">
+              <label class="cq-opcion"><input type="radio" name="cq-q5" value="a" data-correct="false"><span>Todos los derechos reservados</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q5" value="b" data-correct="false"><span>Dominio público</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q5" value="c" data-correct="true"><span>Creative Commons CC BY-NC 4.0</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q5" value="d" data-correct="false"><span>Creative Commons CC BY-SA 4.0</span></label>
+            </div>
+            <div class="cq-retro" hidden></div>
+          </fieldset>
+
+          <fieldset class="cq-pregunta" data-cq-pregunta="6">
+            <legend>6. ¿Cómo deben numerarse los módulos y los subtemas para evitar el H01?</legend>
+            <div class="cq-opciones">
+              <label class="cq-opcion"><input type="radio" name="cq-q6" value="a" data-correct="true"><span>Módulos 1 a 4 y subtemas 1.0 a 4.5</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q6" value="b" data-correct="false"><span>Sin numeración, solo títulos</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q6" value="c" data-correct="false"><span>Por fecha de publicación</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q6" value="d" data-correct="false"><span>Con los nombres de los docentes</span></label>
+            </div>
+            <div class="cq-retro" hidden></div>
+          </fieldset>
+
+          <fieldset class="cq-pregunta" data-cq-pregunta="7">
+            <legend>7. ¿Dónde se refuerzan las explicaciones sobre privacidad y seguridad (H09)?</legend>
+            <div class="cq-opciones">
+              <label class="cq-opcion"><input type="radio" name="cq-q7" value="a" data-correct="true"><span>En las infografías</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q7" value="b" data-correct="false"><span>Solo en el correo de bienvenida</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q7" value="c" data-correct="false"><span>En ningún recurso</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q7" value="d" data-correct="false"><span>Únicamente en el cuestionario final</span></label>
+            </div>
+            <div class="cq-retro" hidden></div>
+          </fieldset>
+
+          <fieldset class="cq-pregunta" data-cq-pregunta="8">
+            <legend>8. ¿Cuáles son los cuatro videos interactivos Lumi/H5P (v1) del proyecto?</legend>
+            <div class="cq-opciones">
+              <label class="cq-opcion"><input type="radio" name="cq-q8" value="a" data-correct="true"><span>RI-01 WhatsApp, RI-02 Google Meet, RI-03 Google Drive y RI-04 Padlet</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q8" value="b" data-correct="false"><span>RI-05 WhatsApp y RI-06 Google Meet</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q8" value="c" data-correct="false"><span>Los 5 videos convencionales subtitulados</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q8" value="d" data-correct="false"><span>Solo RI-01 WhatsApp y RI-02 Google Meet</span></label>
+            </div>
+            <div class="cq-retro" hidden></div>
+          </fieldset>
+
+          <fieldset class="cq-pregunta" data-cq-pregunta="9">
+            <legend>9. ¿Cuál es el contraste mínimo de texto que exige WCAG 2.2 AA?</legend>
+            <div class="cq-opciones">
+              <label class="cq-opcion"><input type="radio" name="cq-q9" value="a" data-correct="true"><span>4.5:1</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q9" value="b" data-correct="false"><span>3:1</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q9" value="c" data-correct="false"><span>7:1</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q9" value="d" data-correct="false"><span>No establece un mínimo</span></label>
+            </div>
+            <div class="cq-retro" hidden></div>
+          </fieldset>
+
+          <fieldset class="cq-pregunta" data-cq-pregunta="10">
+            <legend>10. ¿Qué decisión Gate se tomó tras el piloto v1?</legend>
+            <div class="cq-opciones">
+              <label class="cq-opcion"><input type="radio" name="cq-q10" value="a" data-correct="true"><span>Ajustar el producto (v1 → v2) antes de la implementación ampliada</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q10" value="b" data-correct="false"><span>Implementar sin cambios</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q10" value="c" data-correct="false"><span>Cancelar el proyecto</span></label>
+              <label class="cq-opcion"><input type="radio" name="cq-q10" value="d" data-correct="false"><span>Ampliar la muestra a 60 docentes</span></label>
+            </div>
+            <div class="cq-retro" hidden></div>
+          </fieldset>
+
+          <div class="cq-acciones">
+            <button type="submit" class="btn btn-primario" id="cqFinalizar">Finalizar y ver respuestas</button>
+            <button type="button" class="btn" id="cqReiniciar">Reiniciar</button>
+            <button type="button" class="btn btn-ambar" id="cqDescargar" disabled>Descargar resultados (Excel .xlsx)</button>
+          </div>
+          <p class="cq-nota-csv">El archivo se descarga en formato Excel (.xlsx), listo para abrir en Microsoft Excel o Google Sheets, con tildes y eñes correctas.</p>
+          <p class="cq-ayuda">¿Buscas el cuestionario con estadísticas en una página aparte? <a href="cuestionario_autoevaluacion.html" target="_blank" rel="noopener">Abrir el cuestionario de autoevaluación<span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</p>
+        </form>
+
+        <div class="cq-resumen" id="cqResumen" tabindex="-1" aria-live="polite" hidden>
+          <h4>Resultado de la autoevaluación</h4>
+          <p class="cq-puntaje" id="cqPuntaje"></p>
+          <p class="cq-detalle" id="cqDetalle"></p>
+        </div>
+
+        <div class="cq-estadisticas" id="cqEstadisticas" aria-labelledby="cqEstadisticasTitulo" hidden>
+          <h4 id="cqEstadisticasTitulo">Cuadros estadísticos</h4>
+          <p class="cq-estadisticas-nota">Resumen de tu intento y estadísticas acumuladas de los intentos finalizados en este dispositivo. Los códigos de participante son anonimizados.</p>
+          <div class="cq-scorecards" id="cqScorecards"></div>
+
+          <h5>Tu puntaje frente a la meta</h5>
+          <p class="cq-grafica-leyenda">La línea vertical marca la meta de 80 %. <span aria-hidden="true">Verde ≥ 80 % · Ámbar 60–79 % · Rojo &lt; 60 %.</span></p>
+          <ul class="cq-barras" id="cqGraficaMeta"></ul>
+
+          <h5>Aciertos por pregunta (acumulado)</h5>
+          <p class="cq-grafica-leyenda">Porcentaje de respuestas correctas de todos los intentos registrados, por pregunta. La línea vertical marca la meta de 80 %.</p>
+          <ul class="cq-barras" id="cqGraficaPreguntas"></ul>
+
+          <h5>Detalle por pregunta</h5>
+          <div class="cq-tabla-scroll">
+            <table class="cq-tabla-estadisticas">
+              <caption>Resultado de este intento y acumulado por pregunta</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="cq-num">N.º</th>
+                  <th scope="col">Pregunta</th>
+                  <th scope="col">Tu resultado</th>
+                  <th scope="col" class="cq-num">Aciertos</th>
+                  <th scope="col" class="cq-num">% acumulado</th>
+                </tr>
+              </thead>
+              <tbody id="cqTablaEstadisticas"></tbody>
+            </table>
+          </div>
+
+          <div class="cq-acciones-estadisticas">
+            <button type="button" class="btn" id="cqBtnBorrarHistorial">Borrar historial estadístico</button>
+            <p class="cq-estado-historial" id="cqEstadoHistorial" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="seccion-2" aria-labelledby="titulo-2" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <p class="seccion-kicker">Sección 2 de 9</p>
+          <h2 id="titulo-2" tabindex="-1">Organización en Google Classroom</h2>
+        </div>
+        <p class="estado-visita" hidden><span aria-hidden="true">✓</span> Visitada</p>
+      </div>
+      <p class="objetivo"><strong>Objetivo:</strong> organizar los módulos y subtemas en Google Classroom con una secuencia numerada, instrucciones claras y acceso directo a los recursos.</p>
+
+      <div class="bloque-contenido">
+        <h3>Explicación teórico-práctica</h3>
+        <p>Google Classroom es el entorno único del ecosistema. Al ingresar con el código de clase ljhk7k3e encontrarás un módulo introductorio y cuatro módulos temáticos: WhatsApp, Google Meet, Google Drive y Padlet. Cada módulo se numera del 1 al 4 y se divide en cinco subtemas identificados del 1.0 al 4.5 (20 subtemas en total). En cada subtema se sigue una secuencia clara: infografía (Canva, PNG), presentación (PowerPoint exportado a PDF), video subtitulado (MP4) y actividad interactiva en Lumi/H5P. Las instrucciones indican qué hacer antes, durante y después, cuánto tiempo destinar y cómo registrar la evidencia. Cada módulo cierra con un cuestionario en Google Forms (20 puntos) y una pregunta de reflexión. Mantén el orden: explora, practica y evalúa; si te pierdes, vuelve al índice numerado o usa los accesos directos con enlace y código QR.</p>
+      </div>
+
+      <div class="ficha-ejemplo">
+        <h3>Ficha técnica de la organización del aula</h3>
+        <dl class="ficha-datos">
+          <div><dt>Entorno / acceso</dt><dd>Google Classroom · Código de clase: <strong>ljhk7k3e</strong></dd></div>
+          <div><dt>Estructura</dt><dd>1 módulo introductorio + 4 módulos temáticos: WhatsApp, Google Meet, Google Drive y Padlet · 5 subtemas por módulo = 20 subtemas · numeración 1–4 y 1.0–4.5</dd></div>
+          <div><dt>Materiales</dt><dd>20 infografías (Canva, PNG) · 20 presentaciones (PowerPoint exportado a PDF) · 5 videos convencionales subtitulados (MP4: 1 introductorio + 4 temáticos)</dd></div>
+          <div><dt>Evaluación</dt><dd>4 cuestionarios en Google Forms (20 puntos) y 4 preguntas de reflexión</dd></div>
+          <div style="grid-column: 1 / -1;"><dt>Recursos Lumi / H5P (v1)</dt><dd>
+            <ul style="margin: 0; padding-left: 1.15rem;">
+              <li><a href="https://app.lumi.education/run/g-ddJO" target="_blank" rel="noopener">Ingresa aquí para ver el video interactivo de WhatsApp (RI-01)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+              <li><a href="https://app.lumi.education/run/ARHr5u" target="_blank" rel="noopener">Ingresa aquí para ver el video interactivo de Google Meet (RI-02)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+              <li><a href="https://app.lumi.education/run/R1jEzg" target="_blank" rel="noopener">Ingresa aquí para ver el video interactivo de Google Drive (RI-03)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+              <li><a href="https://app.lumi.education/run/SUzLTX" target="_blank" rel="noopener">Ingresa aquí para ver el video interactivo de Padlet (RI-04)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+              <li><a href="https://app.lumi.education/run/k4X35k" target="_blank" rel="noopener">Ingresa aquí para explorar la infografía interactiva de WhatsApp (RI-05)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+              <li><a href="https://app.lumi.education/run/1SDDzZ" target="_blank" rel="noopener">Ingresa aquí para explorar la infografía interactiva de Google Meet (RI-06)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+            </ul>
+            <p style="margin: .35rem 0 0;">También puedes acceder por enlace directo y código QR.</p>
+          </dd></div>
+          <div><dt>Licencia</dt><dd>CC BY-NC 4.0 para materiales propios</dd></div>
+        </dl>
+      </div>
+
+
+      <div class="actividad-corta">
+        <h3>Pregunta de comprobación</h3>
+        <p class="pregunta-corta" id="pc2">¿Cómo deben numerarse los módulos y subtemas para evitar el H01?</p>
+        <div class="mini-quiz" role="group" aria-labelledby="pc2">
+          <div class="opciones-quiz">
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="true" data-feedback="los módulos se numeran del 1 al 4 y los subtemas del 1.0 al 4.5, tal como propone la solución al H01."><span class="opcion-letra" aria-hidden="true">A</span><span>Módulos 1 a 4 y subtemas 1.0 a 4.5</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="sin numeración se repite el problema de organización del H01."><span class="opcion-letra" aria-hidden="true">B</span><span>Sin numeración, solo títulos</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="las fechas no reemplazan una secuencia clara de módulos y subtemas."><span class="opcion-letra" aria-hidden="true">C</span><span>Por fecha de publicación</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="los nombres de los docentes no aportan una estructura de contenidos."><span class="opcion-letra" aria-hidden="true">D</span><span>Con los nombres de los docentes</span></button>
+          </div>
+          <p class="retro-mini"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="seccion-3" aria-labelledby="titulo-3" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <p class="seccion-kicker">Sección 3 de 9</p>
+          <h2 id="titulo-3" tabindex="-1">Diseño de infografías y PDF</h2>
+        </div>
+        <p class="estado-visita" hidden><span aria-hidden="true">✓</span> Visitada</p>
+      </div>
+      <p class="objetivo"><strong>Objetivo:</strong> diseñar infografías y presentaciones PDF legibles, consistentes y accesibles para los docentes participantes.</p>
+
+      <div class="bloque-contenido">
+        <h3>Explicación teórico-práctica</h3>
+        <p>Las infografías y presentaciones son las piezas que sintetizan cada subtema. Se elaboran en Canva y se exportan en PNG; las presentaciones se crean en PowerPoint y se exportan a PDF para conservar el diseño y facilitar su lectura en cualquier dispositivo. El proyecto incluye 20 infografías y 20 presentaciones, es decir, cinco de cada tipo por módulo. Para que funcionen como apoyo y no como decoración, usa títulos claros, jerarquía visual, poco texto por bloque y contraste suficiente. Incluye ejemplos de configuración y advertencias de privacidad y seguridad, especialmente en las herramientas que solicitan cuenta o permisos. Antes de publicar, revisa la legibilidad en celular, el contraste y que los enlaces o códigos QR estén actualizados.</p>
+      </div>
+
+      <div class="ficha-ejemplo">
+        <h3>Ficha técnica de infografías y presentaciones</h3>
+        <dl class="ficha-datos">
+          <div><dt>Herramienta</dt><dd>Canva y PowerPoint/PDF</dd></div>
+          <div><dt>Formato</dt><dd>20 infografías PNG y 20 presentaciones PDF</dd></div>
+          <div><dt>Duración / dimensiones</dt><dd>5 infografías y 5 presentaciones por módulo</dd></div>
+          <div style="grid-column: 1 / -1;"><dt>Presentaciones PDF</dt><dd>22 archivos en la carpeta <strong>04. PRESENTACIONES EDUCATIVAS PDF/</strong> del proyecto: Introduccion_al_curso.pdf y las lecciones por módulo (WhatsApp 1.1–1.5, Google Meet 2.1–2.5, Google Drive 3.1–3.5 y Padlet 4.0–4.5).</dd></div>
+          <div style="grid-column: 1 / -1;"><dt>Galería de infografías</dt><dd>Módulo 4 · Padlet (subtemas 4.1, 4.3, 4.4 y 4.5) en la carpeta <strong>Infografias/</strong> del proyecto. Se muestran al final de esta sección.</dd></div>
+        </dl>
+      </div>
+
+      <div class="galeria-infografias">
+        <h3>Infografías del módulo 4: Padlet</h3>
+        <p class="galeria-intro">Ejemplos tomados del proyecto. Cada infografía resume un subtema del módulo 4 y se puede leer en celular o computadora sin conexión.</p>
+        <ul class="galeria-grid">
+          <li>
+            <figure>
+              <img src="Infografias/Infografia_4_1.png" width="1086" height="1448" loading="lazy" alt="Infografía 4.1. Introducción a Padlet y aplicación educativa: qué es Padlet, características, beneficios educativos, lo que puede hacer el docente y lo que pueden hacer los estudiantes.">
+              <figcaption>4.1. Introducción a Padlet y aplicación educativa</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="Infografias/Infografia_4_3.png" width="1086" height="1448" loading="lazy" alt="Infografía 4.3. Formatos y publicación de contenidos multimedia en Padlet: texto, imagen, video, audio, documento y enlace, con buenas prácticas.">
+              <figcaption>4.3. Formatos y publicación de contenidos multimedia</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="Infografias/Infografia_4_4.png" width="1086" height="1448" loading="lazy" alt="Infografía 4.4. Interacción y trabajo colaborativo en Padlet: comentarios, reacciones, publicaciones compartidas, participación simultánea y actividades educativas.">
+              <figcaption>4.4. Interacción y trabajo colaborativo</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="Infografias/Infografia_4_5.png" width="1086" height="1448" loading="lazy" alt="Infografía 4.5. Privacidad, evaluación y buenas prácticas en Padlet: privacidad, permisos, moderación, evaluación formativa y retroalimentación.">
+              <figcaption>4.5. Privacidad, evaluación y buenas prácticas</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+
+
+      <div class="actividad-corta">
+        <h3>Pregunta de comprobación</h3>
+        <p class="pregunta-corta" id="pc3">¿Dónde se refuerzan las explicaciones sobre privacidad y seguridad (H09)?</p>
+        <div class="mini-quiz" role="group" aria-labelledby="pc3">
+          <div class="opciones-quiz">
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="true" data-feedback="las infografías refuerzan las explicaciones sobre permisos, datos personales y configuración segura (H09)."><span class="opcion-letra" aria-hidden="true">A</span><span>En las infografías</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="el correo de bienvenida no reemplaza la explicación dentro de cada recurso."><span class="opcion-letra" aria-hidden="true">B</span><span>Solo en el correo de bienvenida</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="la privacidad y la seguridad son parte del contenido formativo y deben explicarse."><span class="opcion-letra" aria-hidden="true">C</span><span>En ningún recurso</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="el cuestionario final no es suficiente para aprender a configurar la privacidad."><span class="opcion-letra" aria-hidden="true">D</span><span>Únicamente en el cuestionario final</span></button>
+          </div>
+          <p class="retro-mini"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="seccion-4" aria-labelledby="titulo-4" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <p class="seccion-kicker">Sección 4 de 9</p>
+          <h2 id="titulo-4" tabindex="-1">Producción de videos educativos subtitulados</h2>
+        </div>
+        <p class="estado-visita" hidden><span aria-hidden="true">✓</span> Visitada</p>
+      </div>
+      <p class="objetivo"><strong>Objetivo:</strong> producir videos educativos breves y subtitulados que permitan comprender el contenido sin depender del audio.</p>
+
+      <div class="bloque-contenido">
+        <h3>Explicación teórico-práctica</h3>
+        <p>Los videos convencionales explican los conceptos centrales de cada módulo en formato MP4. El proyecto incluye cinco: uno introductorio y cuatro temáticos. Todos llevan subtítulos para que el contenido sea accesible sin depender del audio, en línea con el hallazgo H06. Un video educativo breve debe tener un objetivo único, un guion claro, ejemplos cercanos a la práctica docente y una duración que no sature la atención. Al producirlo, cuida el volumen, la dicción, la calidad de imagen y la legibilidad de los subtítulos. Publica el archivo en el aula virtual y verifica que se reproduzca en computadora y celular. Los videos interactivos RI-01 a RI-04 se abordan en la sección 5.</p>
+      </div>
+
+      <div class="ficha-ejemplo">
+        <h3>Ficha técnica de los videos convencionales</h3>
+        <dl class="ficha-datos">
+          <div><dt>Herramienta</dt><dd>Videos MP4 subtitulados</dd></div>
+          <div><dt>Formato</dt><dd>MP4 con subtítulos</dd></div>
+          <div><dt>Duración / dimensiones</dt><dd>5 videos: 1 introductorio + 4 temáticos</dd></div>
+          <div style="grid-column: 1 / -1;"><dt>Ubicación y acceso</dt><dd>Google Classroom · Código de clase: <strong>ljhk7k3e</strong> · 5 videos MP4 subtitulados: 1 introductorio + 4 temáticos (WhatsApp, Google Meet, Google Drive y Padlet).</dd></div>
+        </dl>
+      </div>
+
+
+      <div class="actividad-corta">
+        <h3>Pregunta de comprobación</h3>
+        <p class="pregunta-corta" id="pc4">¿Qué requisito deben cumplir los 5 videos convencionales del proyecto?</p>
+        <div class="mini-quiz" role="group" aria-labelledby="pc4">
+          <div class="opciones-quiz">
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="true" data-feedback="los 5 videos convencionales llevan subtítulos obligatorios para no depender del audio (H06)."><span class="opcion-letra" aria-hidden="true">A</span><span>Subtítulos obligatorios</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="el audio por sí solo excluye a quienes no pueden escucharlo."><span class="opcion-letra" aria-hidden="true">B</span><span>Solo audio, sin subtítulos</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="la duración excesiva no es un requisito de accesibilidad; el video debe ser breve."><span class="opcion-letra" aria-hidden="true">C</span><span>Duración mayor a 30 minutos</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="la música de fondo no reemplaza la voz ni los subtítulos."><span class="opcion-letra" aria-hidden="true">D</span><span>Música de fondo en lugar de voz</span></button>
+          </div>
+          <p class="retro-mini"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="seccion-5" aria-labelledby="titulo-5" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <p class="seccion-kicker">Sección 5 de 9</p>
+          <h2 id="titulo-5" tabindex="-1">Videos interactivos en Lumi / H5P</h2>
+        </div>
+        <p class="estado-visita" hidden><span aria-hidden="true">✓</span> Visitada</p>
+      </div>
+      <p class="objetivo"><strong>Objetivo:</strong> crear videos interactivos en Lumi/H5P con preguntas y retroalimentación que promuevan la práctica activa.</p>
+
+      <div class="bloque-contenido">
+        <h3>Explicación teórico-práctica</h3>
+        <p>Los videos interactivos convierten la explicación en una práctica activa. El proyecto incluye cuatro recursos Lumi/H5P (v1): RI-01 WhatsApp, RI-02 Google Meet, RI-03 Google Drive y RI-04 Padlet, uno por cada módulo temático. Al reproducirlos, el video se detiene en puntos clave y plantea preguntas o decisiones; recibes retroalimentación inmediata antes de continuar. Para aprovecharlos, mira el video completo una vez, responde con atención y vuelve a las escenas donde te equivocaste. Como docente, diseña videos breves con un objetivo claro, inserta pocas preguntas por video y redacta retroalimentación que explique el porqué de cada respuesta. Recuerda que en el piloto v1 las actividades H5P obtuvieron 60,83 % frente a la meta de 80 %, por lo que la versión 2 prioriza instrucciones más claras, preguntas mejor dosificadas y práctica guiada.</p>
+      </div>
+
+      <div class="ficha-ejemplo">
+        <h3>Ficha técnica de los videos interactivos (Lumi / H5P)</h3>
+        <dl class="ficha-datos">
+          <div><dt>Herramienta</dt><dd>Lumi / H5P (v1)</dd></div>
+          <div><dt>Formato</dt><dd>4 videos interactivos: RI-01 WhatsApp, RI-02 Google Meet, RI-03 Google Drive y RI-04 Padlet (uno por módulo temático)</dd></div>
+          <div><dt>Acceso</dt><dd>Enlace directo y código QR</dd></div>
+          <div><dt>Licencia</dt><dd>CC BY-NC 4.0 para materiales propios</dd></div>
+          <div style="grid-column: 1 / -1;"><dt>Enlaces directos</dt><dd>
+            <ul style="margin: 0; padding-left: 1.15rem;">
+              <li><a href="https://app.lumi.education/run/g-ddJO" target="_blank" rel="noopener">Ingresa aquí para ver el video interactivo de WhatsApp (RI-01)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+              <li><a href="https://app.lumi.education/run/ARHr5u" target="_blank" rel="noopener">Ingresa aquí para ver el video interactivo de Google Meet (RI-02)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+              <li><a href="https://app.lumi.education/run/R1jEzg" target="_blank" rel="noopener">Ingresa aquí para ver el video interactivo de Google Drive (RI-03)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+              <li><a href="https://app.lumi.education/run/SUzLTX" target="_blank" rel="noopener">Ingresa aquí para ver el video interactivo de Padlet (RI-04)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+            </ul>
+          </dd></div>
+          <div style="grid-column: 1 / -1;"><dt>Pilotaje v1</dt><dd>Rendimiento en actividades H5P: 60,83 % (meta ≥ 80 %; Gate v2). Por módulo: WhatsApp 76,67 %, Meet 60,00 %, Drive 53,33 % y Padlet 53,33 %.</dd></div>
+        </dl>
+      </div>
+
+      <div class="actividad-corta">
+        <h3>Pregunta de comprobación</h3>
+        <p class="pregunta-corta" id="pc5">¿Cuáles son los cuatro videos interactivos Lumi/H5P (v1) del proyecto?</p>
+        <div class="mini-quiz" role="group" aria-labelledby="pc5">
+          <div class="opciones-quiz">
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="true" data-feedback="RI-01 a RI-04 son los 4 videos interactivos; RI-05 y RI-06 son las 2 infografías interactivas Image Hotspots."><span class="opcion-letra" aria-hidden="true">A</span><span>RI-01 WhatsApp, RI-02 Google Meet, RI-03 Google Drive y RI-04 Padlet</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="RI-05 WhatsApp y RI-06 Google Meet son las 2 infografías interactivas Image Hotspots, no videos."><span class="opcion-letra" aria-hidden="true">B</span><span>RI-05 WhatsApp y RI-06 Google Meet</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="los 5 videos convencionales subtitulados en MP4 son otro recurso del ecosistema."><span class="opcion-letra" aria-hidden="true">C</span><span>Los 5 videos convencionales subtitulados</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="faltan RI-03 Google Drive y RI-04 Padlet, que completan los 4 videos interactivos."><span class="opcion-letra" aria-hidden="true">D</span><span>Solo RI-01 WhatsApp y RI-02 Google Meet</span></button>
+          </div>
+          <p class="retro-mini"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="seccion-6" aria-labelledby="titulo-6" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <p class="seccion-kicker">Sección 6 de 9</p>
+          <h2 id="titulo-6" tabindex="-1">Infografías interactivas (Image Hotspots)</h2>
+        </div>
+        <p class="estado-visita" hidden><span aria-hidden="true">✓</span> Visitada</p>
+      </div>
+      <p class="objetivo"><strong>Objetivo:</strong> diseñar infografías interactivas con Image Hotspots que orienten la exploración autónoma de la información.</p>
+
+      <div class="bloque-contenido">
+        <h3>Explicación teórico-práctica</h3>
+        <p>Las infografías interactivas con Image Hotspots ofrecen una imagen central con puntos señalados. Al pulsar cada punto (o activarlo con el teclado), se despliega información breve. El proyecto incluye dos recursos Lumi/H5P (v1): RI-05 WhatsApp y RI-06 Google Meet. Se usan para explorar funciones, permisos y buenas prácticas antes de aplicar la herramienta en el aula. Para aprovecharlas, recorre todos los puntos, lee cada texto y comprueba tu comprensión con las actividades del subtema. Como docente, elige una imagen clara, coloca pocos hotspots (entre 5 y 7), escribe textos breves y añade una pregunta de cierre. Recuerda: los puntos deben tener foco visible, texto alternativo y contraste suficiente para que todos puedan usarlos.</p>
+      </div>
+
+      <div class="ficha-ejemplo">
+        <h3>Ficha técnica de las infografías interactivas (Image Hotspots)</h3>
+        <dl class="ficha-datos">
+          <div><dt>Herramienta</dt><dd>Lumi / H5P · Image Hotspots (v1)</dd></div>
+          <div><dt>Formato</dt><dd>2 infografías interactivas: RI-05 WhatsApp y RI-06 Google Meet</dd></div>
+          <div><dt>Acceso</dt><dd>Enlace directo y código QR</dd></div>
+          <div><dt>Licencia</dt><dd>CC BY-NC 4.0 para materiales propios</dd></div>
+          <div style="grid-column: 1 / -1;"><dt>Enlaces directos</dt><dd>
+            <ul style="margin: 0; padding-left: 1.15rem;">
+              <li><a href="https://app.lumi.education/run/k4X35k" target="_blank" rel="noopener">Ingresa aquí para explorar la infografía interactiva de WhatsApp (RI-05)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+              <li><a href="https://app.lumi.education/run/1SDDzZ" target="_blank" rel="noopener">Ingresa aquí para explorar la infografía interactiva de Google Meet (RI-06)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+            </ul>
+          </dd></div>
+        </dl>
+      </div>
+
+      <div class="actividad-corta">
+        <h3>Pregunta de comprobación</h3>
+        <p class="pregunta-corta" id="pc6">¿Qué recursos del proyecto son las infografías interactivas Image Hotspots (v1)?</p>
+        <div class="mini-quiz" role="group" aria-labelledby="pc6">
+          <div class="opciones-quiz">
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="true" data-feedback="RI-05 WhatsApp y RI-06 Google Meet son las 2 infografías interactivas Image Hotspots, con enlace directo y código QR."><span class="opcion-letra" aria-hidden="true">A</span><span>RI-05 WhatsApp y RI-06 Google Meet</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="RI-01 WhatsApp y RI-02 Google Meet son videos interactivos, no infografías Image Hotspots."><span class="opcion-letra" aria-hidden="true">B</span><span>RI-01 WhatsApp y RI-02 Google Meet</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="RI-03 Google Drive y RI-04 Padlet son videos interactivos, no infografías Image Hotspots."><span class="opcion-letra" aria-hidden="true">C</span><span>RI-03 Google Drive y RI-04 Padlet</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="las 20 infografías en Canva (PNG) son materiales del ecosistema; las interactivas son RI-05 y RI-06."><span class="opcion-letra" aria-hidden="true">D</span><span>Las 20 infografías en Canva (PNG)</span></button>
+          </div>
+          <p class="retro-mini"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="seccion-7" aria-labelledby="titulo-7" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <p class="seccion-kicker">Sección 7 de 9</p>
+          <h2 id="titulo-7" tabindex="-1">Evaluación formativa, accesibilidad y licencias</h2>
+        </div>
+        <p class="estado-visita" hidden><span aria-hidden="true">✓</span> Visitada</p>
+      </div>
+      <p class="objetivo"><strong>Objetivo:</strong> aplicar criterios de evaluación formativa, accesibilidad WCAG 2.2 AA y licenciamiento responsable en los recursos del ecosistema.</p>
+
+      <div class="bloque-contenido">
+        <h3>Explicación teórico-práctica</h3>
+        <p>La evaluación formativa acompaña el aprendizaje: cada módulo cierra con un cuestionario en Google Forms (20 puntos) y una pregunta de reflexión. En el piloto, los aciertos en Google Classroom alcanzaron 95,00 % y los cuestionarios de Google Forms 87,50 %, ambos por encima de la meta de 80 %. Para que la evaluación sea inclusiva, aplica WCAG 2.2 AA: contraste de texto de al menos 4.5:1, controles de 44 px como mínimo, navegación completa con teclado, foco visible (:focus-visible) y estados que no dependan solo del color. Añade subtítulos y pistas VTT revisadas en los videos, texto alternativo en imágenes y estructura clara con encabezados. Sobre licencias, los materiales propios se comparten con CC BY-NC 4.0 (reconocimiento, no comercial). Si difundes evidencias, usa códigos como U01–U05, sin nombres ni datos personales (Ley N.º 29733).</p>
+      </div>
+
+      <div class="ficha-ejemplo">
+        <h3>Ficha técnica de evaluación, accesibilidad y licencias</h3>
+        <dl class="ficha-datos">
+          <div><dt>Evaluación</dt><dd>4 cuestionarios en Google Forms (20 puntos) y 4 preguntas de reflexión · actividades interactivas en Lumi/H5P</dd></div>
+          <div><dt>Accesibilidad</dt><dd>WCAG 2.2 AA: contraste ≥ 4.5:1, controles ≥ 44 px, navegación con teclado, foco visible (:focus-visible), subtítulos y pistas VTT</dd></div>
+          <div><dt>Evidencias del piloto</dt><dd>Google Classroom 95,00 % · Google Forms 87,50 % · accesibilidad funcional 90,00 % (meta ≥ 90 %) · SUS 71,00 puntos (informe P3, sin conciliar) · pendiente verificación técnica de teclado y pistas VTT</dd></div>
+          <div><dt>Protección de datos</dt><dd>Solo códigos U01–U05, sin nombres, DNI ni correos (Ley N.º 29733)</dd></div>
+          <div><dt>Licencia</dt><dd>CC BY-NC 4.0 para materiales propios</dd></div>
+        </dl>
+      </div>
+
+      <div class="actividad-corta">
+        <h3>Pregunta de comprobación</h3>
+        <p class="pregunta-corta" id="pc7">¿Cuál es el contraste mínimo de texto que exige WCAG 2.2 AA?</p>
+        <div class="mini-quiz" role="group" aria-labelledby="pc7">
+          <div class="opciones-quiz">
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="true" data-feedback="WCAG 2.2 AA exige un contraste mínimo de 4.5:1 para el texto normal, además de controles de al menos 44 px y foco visible."><span class="opcion-letra" aria-hidden="true">A</span><span>4.5:1</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="3:1 es el mínimo para componentes de interfaz y texto grande, no para el texto normal."><span class="opcion-letra" aria-hidden="true">B</span><span>3:1</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="7:1 corresponde al nivel AAA, que es más exigente que AA."><span class="opcion-letra" aria-hidden="true">C</span><span>7:1</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="WCAG 2.2 AA sí establece un contraste mínimo verificable de 4.5:1."><span class="opcion-letra" aria-hidden="true">D</span><span>No establece un mínimo</span></button>
+          </div>
+          <p class="retro-mini"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="seccion-8" aria-labelledby="titulo-8" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <p class="seccion-kicker">Sección 8 de 9</p>
+          <h2 id="titulo-8" tabindex="-1">Lo que nos enseñó el piloto</h2>
+        </div>
+        <p class="estado-visita" hidden><span aria-hidden="true">✓</span> Visitada</p>
+      </div>
+      <p class="objetivo"><strong>Objetivo:</strong> interpretar las métricas del piloto v1 frente a las metas y sustentar la decisión Gate de mejora del producto.</p>
+
+      <div class="bloque-contenido">
+        <h3>Explicación teórico-práctica</h3>
+        <p>El piloto v1 se aplicó con 5 docentes (códigos U01–U05) y 60 registros totales, sin datos personales. La participación registrada fue 100,00 % (meta ≥ 80 %), los aciertos en Google Classroom 95,00 %, los cuestionarios de Google Forms 87,50 % y la accesibilidad funcional 90,00 % (meta ≥ 90 %). En cambio, el rendimiento en las actividades H5P fue 60,83 %, por debajo de la meta de 80 %; por módulo: WhatsApp 76,67 %, Meet 60,00 %, Drive 53,33 % y Padlet 53,33 %. La puntuación SUS del informe P3 es 71,00 puntos, por encima de la meta de 68 puntos, pero sigue sin conciliar: el recálculo de los registros da una media de referencia de 67,00 y una media recalculada de 70,50. También falta la verificación técnica de teclado y pistas VTT. Con estos resultados, la decisión Gate fue ajustar el producto (v1 → v2) antes de la implementación ampliada, priorizando instrucciones, actividades interactivas y accesibilidad. Aprender de los datos permite mejorar sin improvisar.</p>
+      </div>
+
+      <div class="ficha-ejemplo">
+        <h3>Ficha técnica del piloto v1</h3>
+        <dl class="ficha-datos">
+          <div><dt>Instrumentos</dt><dd>Google Classroom, Google Forms, actividades Lumi/H5P y cuestionario SUS</dd></div>
+          <div><dt>Muestra</dt><dd>n = 5 docentes (códigos U01–U05) y 60 registros totales, sin datos personales</dd></div>
+          <div><dt>Resultados</dt><dd>Participación 100,00 % · Google Classroom 95,00 % · Google Forms 87,50 % · accesibilidad funcional 90,00 % · H5P 60,83 % · SUS 71,00 (informe P3, sin conciliar)</dd></div>
+          <div><dt>Metas</dt><dd>≥ 80 % en participación, rendimiento y aciertos · ≥ 90 % en accesibilidad funcional · SUS ≥ 68 puntos</dd></div>
+          <div><dt>Decisión</dt><dd>Gate v1 → v2: ajustar el producto antes de la implementación ampliada</dd></div>
+          <div><dt>Pendiente</dt><dd>Conciliar los registros SUS y completar la verificación técnica de teclado y pistas VTT</dd></div>
+        </dl>
+      </div>
+
+      <div class="actividad-corta">
+        <h3>Pregunta de comprobación</h3>
+        <p class="pregunta-corta" id="pc8">¿Qué decisión Gate se tomó tras el piloto v1?</p>
+        <div class="mini-quiz" role="group" aria-labelledby="pc8">
+          <div class="opciones-quiz">
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="true" data-feedback="el piloto mostró 60,83 % en H5P (meta ≥ 80 %), por lo que el Gate decidió ajustar el producto (v1 → v2) antes de la implementación ampliada."><span class="opcion-letra" aria-hidden="true">A</span><span>Ajustar el producto (v1 → v2) antes de la implementación ampliada</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="H5P quedó en 60,83 %, por debajo de la meta de 80 %; no correspondía implementar sin ajustes."><span class="opcion-letra" aria-hidden="true">B</span><span>Implementar sin cambios</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="el piloto sí aportó datos suficientes para decidir una mejora; no se canceló el proyecto."><span class="opcion-letra" aria-hidden="true">C</span><span>Cancelar el proyecto</span></button>
+            <button type="button" class="btn-opcion" aria-pressed="false" data-correct="false" data-feedback="la muestra del piloto fue n = 5 docentes (U01–U05) y 60 registros totales."><span class="opcion-letra" aria-hidden="true">D</span><span>Ampliar la muestra a 60 docentes</span></button>
+          </div>
+          <p class="retro-mini"></p>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 1.5rem; color: var(--titulo);">Métricas reales v1 frente a las metas</h3>
+      <p class="nota">Piloto con n = 5 docentes (códigos U01–U05) y 60 registros totales. No se incluyen datos personales.</p>
+      <div class="tabla-wrap">
+        <table>
+          <caption>Resultados del piloto y estado frente a la meta</caption>
+          <thead>
+            <tr>
+              <th scope="col">Indicador</th>
+              <th scope="col">Resultado v1</th>
+              <th scope="col">Meta</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Participación registrada</th>
+              <td class="num">100,00 %</td>
+              <td class="num">≥ 80 %</td>
+              <td><span class="estado estado-ok"><span aria-hidden="true">✓</span> Cumple</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Rendimiento en Google Forms</th>
+              <td class="num">87,50 %</td>
+              <td class="num">≥ 80 %</td>
+              <td><span class="estado estado-ok"><span aria-hidden="true">✓</span> Cumple</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Aciertos en Google Classroom</th>
+              <td class="num">95,00 %</td>
+              <td class="num">≥ 80 %</td>
+              <td><span class="estado estado-ok"><span aria-hidden="true">✓</span> Cumple</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Rendimiento en actividades H5P</th>
+              <td class="num">60,83 %</td>
+              <td class="num">≥ 80 %</td>
+              <td><span class="estado estado-mejora"><span aria-hidden="true">!</span> Requiere mejora (Gate v2)</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Puntuación SUS</th>
+              <td class="num">71,00</td>
+              <td class="num">≥ 68 puntos</td>
+              <td><span class="estado estado-pendiente">Provisional (sin conciliar)</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Accesibilidad funcional</th>
+              <td class="num">90,00 %</td>
+              <td class="num">≥ 90 %</td>
+              <td><span class="estado estado-ok"><span aria-hidden="true">✓</span> Cumple</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Accesibilidad funcional: queda pendiente la verificación técnica de teclado y de pistas VTT. H5P por módulo: WhatsApp 76,67 %, Meet 60,00 %, Drive 53,33 % y Padlet 53,33 %. SUS: el informe P3 registra 71,00 puntos (sin conciliar); la media de referencia es 67,00 y la media recalculada 70,50; la meta es ≥ 68 puntos.</p>
+
+      <div class="gate">
+        <p><strong>Decisión Gate:</strong> ajustar el producto (v1 → v2) antes de la implementación ampliada.</p>
+      </div>
+
+      <div class="actividad-corta" style="margin-top: 1rem;">
+        <p><strong>Análisis crítico:</strong> el piloto muestra fortalezas en participación (100,00 %), aciertos en Google Classroom (95,00 %) y Google Forms (87,50 %), pero evidencia una brecha en las actividades H5P (60,83 %), con mayor dificultad en Drive y Padlet (53,33 % cada uno). La muestra de 5 docentes permite una lectura inicial, no conclusiones generalizables. La decisión Gate v1 → v2 es pertinente: conviene simplificar las actividades interactivas, reforzar las instrucciones, conciliar la puntuación SUS (71,00 en el informe P3; media de referencia 67,00 y recalculada 70,50) y completar la verificación de accesibilidad (teclado y pistas VTT) antes de ampliar la implementación.</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="seccion-9" aria-labelledby="titulo-9" hidden>
+      <div class="cabecera-seccion">
+        <div>
+          <p class="seccion-kicker">Sección 9 de 9</p>
+          <h2 id="titulo-9" tabindex="-1">Herramientas prácticas y autoevaluación docente</h2>
+        </div>
+        <p class="estado-visita" hidden><span aria-hidden="true">✓</span> Visitada</p>
+      </div>
+      <p class="objetivo"><strong>Objetivo:</strong> utilizar herramientas de verificación y autoevaluación para mejorar la calidad y accesibilidad de tus recursos multimedia.</p>
+
+      <div class="componente" aria-labelledby="componenteA">
+        <h3 id="componenteA">A. Lista de cotejo de calidad y accesibilidad WCAG 2.2</h3>
+        <p class="componente-desc">Marca los criterios que tu recurso cumple. El contador y la barra se actualizan en tiempo real.</p>
+        <fieldset style="border: 0; margin: 0; padding: 0;">
+          <legend class="sr-only">Criterios de calidad y accesibilidad del recurso</legend>
+          <ul class="lista-cotejo" id="listaCotejo">
+            <li><label class="criterio"><input type="checkbox" value="contraste"><span>Contraste de texto ≥ 4.5:1 verificado en todos los recursos.</span></label></li>
+            <li><label class="criterio"><input type="checkbox" value="legibilidad"><span>Tipografía legible, con tamaño y jerarquía visual adecuados en infografías y PDF.</span></label></li>
+            <li><label class="criterio"><input type="checkbox" value="subtitulos"><span>Subtítulos en videos convencionales e interactivos, incluida la pista VTT.</span></label></li>
+            <li><label class="criterio"><input type="checkbox" value="enlaces"><span>Enlaces directos y códigos QR funcionan y llevan al recurso correcto.</span></label></li>
+            <li><label class="criterio"><input type="checkbox" value="alternativos"><span>Textos alternativos presentes en imágenes e infografías.</span></label></li>
+            <li><label class="criterio"><input type="checkbox" value="teclado"><span>Navegación completa con teclado y foco visible en todos los controles.</span></label></li>
+            <li><label class="criterio"><input type="checkbox" value="etiquetas"><span>Formularios y actividades con etiquetas asociadas e instrucciones claras.</span></label></li>
+            <li><label class="criterio"><input type="checkbox" value="estados"><span>Estados y retroalimentación no dependen solo del color: incluyen texto e íconos.</span></label></li>
+            <li><label class="criterio"><input type="checkbox" value="licencia"><span>Licencia CC BY-NC 4.0 visible y atribución correcta de los recursos.</span></label></li>
+            <li><label class="criterio"><input type="checkbox" value="datos"><span>Datos anonimizados según la Ley N.º 29733: solo códigos U01–U05, sin datos personales.</span></label></li>
+          </ul>
+        </fieldset>
+        <p class="contador" id="contadorCotejo" aria-live="polite">0 de 10 criterios cumplidos – 0 %</p>
+        <div class="barra" id="barraCotejo" role="progressbar" aria-label="Progreso de la lista de cotejo" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="0 de 10 criterios cumplidos (0 %)">
+          <span id="fillCotejo"></span>
+        </div>
+        <div class="acciones">
+          <button type="button" class="btn btn-secundario" id="reiniciarCotejo">Reiniciar lista</button>
+        </div>
+      </div>
+
+      <div class="componente" aria-labelledby="componenteB">
+        <h3 id="componenteB">B. Calculadora de carga cognitiva y tiempo de microaprendizaje</h3>
+        <p class="componente-desc">Ingresa la cantidad de recursos de tu módulo. Tiempos de referencia: microvideo 1,5 min; infografía 2 min; pregunta H5P 1 min.</p>
+        <form id="calculadora" class="calculadora" novalidate>
+          <div class="campo">
+            <label for="numVideos">Microvideos</label>
+            <input id="numVideos" name="videos" type="number" inputmode="numeric" min="0" max="50" step="1" value="0" aria-describedby="calcAyuda">
+          </div>
+          <div class="campo">
+            <label for="numInfografias">Infografías</label>
+            <input id="numInfografias" name="infografias" type="number" inputmode="numeric" min="0" max="50" step="1" value="0" aria-describedby="calcAyuda">
+          </div>
+          <div class="campo">
+            <label for="numPreguntas">Preguntas H5P</label>
+            <input id="numPreguntas" name="preguntas" type="number" inputmode="numeric" min="0" max="50" step="1" value="0" aria-describedby="calcAyuda">
+          </div>
+        </form>
+        <p class="ayuda" id="calcAyuda">El cálculo se actualiza automáticamente. Se considera óptimo un total menor o igual a 15 minutos; por encima de ese valor se muestra una alerta de sobrecarga cognitiva (H10).</p>
+        <div class="resultado" id="resultadoCalculo" role="status" aria-live="polite" aria-atomic="true">
+          <strong id="resultadoTitulo">Tiempo estimado total: 0 min</strong>
+          <p class="detalle" id="resultadoDetalle">Ingresa la cantidad de recursos para obtener una estimación.</p>
+          <p class="estado-calculo" id="resultadoEstado"></p>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="btn btn-primario" form="calculadora">Calcular tiempo</button>
+          <button type="button" class="btn btn-secundario" id="reiniciarCalculo">Restablecer</button>
+        </div>
+      </div>
+
+      <div class="componente" aria-labelledby="componenteC">
+        <h3 id="componenteC">C. Autoevaluación de 10 preguntas</h3>
+        <p class="componente-desc">Elige una alternativa por pregunta. Recibirás retroalimentación inmediata y tu puntaje se actualizará al instante.</p>
+        <form id="autoevaluacion" novalidate>
+          <fieldset class="pregunta">
+            <legend>1. ¿Qué porcentaje de rendimiento en Google Forms obtuvo el piloto v1?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="q1" value="a" data-correct="false" data-feedback="60,83 % fue el rendimiento en las actividades H5P, no en Google Forms."><span>60,83 %</span></label>
+              <label class="opcion"><input type="radio" name="q1" value="b" data-correct="true" data-feedback="el piloto registró 87,50 % en Google Forms, por encima de la meta de 80 %."><span>87,50 %</span></label>
+              <label class="opcion"><input type="radio" name="q1" value="c" data-correct="false" data-feedback="95,00 % corresponde a los aciertos en Google Classroom."><span>95,00 %</span></label>
+              <label class="opcion"><input type="radio" name="q1" value="d" data-correct="false" data-feedback="100,00 % fue la participación registrada en el piloto."><span>100,00 %</span></label>
+            </div>
+            <p class="retroalimentacion"></p>
+          </fieldset>
+
+          <fieldset class="pregunta">
+            <legend>2. ¿Qué resultado del piloto sustentó la decisión Gate de ajustar el producto a la versión 2?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="q2" value="a" data-correct="false" data-feedback="Google Forms superó la meta de 80 %; no fue el motivo del ajuste."><span>Google Forms con 87,50 %</span></label>
+              <label class="opcion"><input type="radio" name="q2" value="b" data-correct="false" data-feedback="la participación alcanzó la meta con 100,00 %."><span>Participación con 100,00 %</span></label>
+              <label class="opcion"><input type="radio" name="q2" value="c" data-correct="true" data-feedback="H5P quedó en 60,83 %, por debajo de la meta de 80 %, y motivó el ajuste v1 → v2."><span>H5P con 60,83 %</span></label>
+              <label class="opcion"><input type="radio" name="q2" value="d" data-correct="false" data-feedback="Google Classroom superó la meta de 80 % con 95,00 %."><span>Google Classroom con 95,00 %</span></label>
+            </div>
+            <p class="retroalimentacion"></p>
+          </fieldset>
+
+          <fieldset class="pregunta">
+            <legend>3. ¿Qué práctica garantiza el acceso al contenido de los videos cuando el docente no puede escuchar el audio?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="q3" value="a" data-correct="false" data-feedback="la transcripción automática sin revisión puede contener errores y no reemplaza los subtítulos verificados."><span>Depender de la transcripción automática sin revisión</span></label>
+              <label class="opcion"><input type="radio" name="q3" value="b" data-correct="true" data-feedback="los subtítulos y las pistas VTT permiten seguir el video sin depender del audio (H06 y H11)."><span>Subtítulos y pistas VTT revisadas</span></label>
+              <label class="opcion"><input type="radio" name="q3" value="c" data-correct="false" data-feedback="aumentar el volumen no resuelve la falta de acceso auditivo."><span>Aumentar el volumen del audio</span></label>
+              <label class="opcion"><input type="radio" name="q3" value="d" data-correct="false" data-feedback="la música de fondo no reemplaza la información hablada."><span>Agregar música de fondo</span></label>
+            </div>
+            <p class="retroalimentacion"></p>
+          </fieldset>
+
+          <fieldset class="pregunta">
+            <legend>4. ¿Cómo deben presentarse los datos del piloto para cumplir con la Ley N.º 29733?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="q4" value="a" data-correct="false" data-feedback="los nombres y correos son datos personales y no deben difundirse."><span>Con nombres y correos de los docentes</span></label>
+              <label class="opcion"><input type="radio" name="q4" value="b" data-correct="true" data-feedback="solo se usan códigos U01–U05, sin datos personales, conforme a la Ley N.º 29733."><span>Solo con códigos U01–U05, sin datos personales</span></label>
+              <label class="opcion"><input type="radio" name="q4" value="c" data-correct="false" data-feedback="las capturas con datos personales exponen información sensible."><span>Con capturas que muestren datos personales</span></label>
+              <label class="opcion"><input type="radio" name="q4" value="d" data-correct="false" data-feedback="los números de teléfono son datos personales y no deben publicarse."><span>Con números de teléfono de los participantes</span></label>
+            </div>
+            <p class="retroalimentacion"></p>
+          </fieldset>
+
+          <fieldset class="pregunta">
+            <legend>5. ¿Bajo qué licencia se comparten los recursos del ecosistema?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="q5" value="a" data-correct="false" data-feedback="todos los derechos reservados no corresponde a la licencia declarada del proyecto."><span>Todos los derechos reservados</span></label>
+              <label class="opcion"><input type="radio" name="q5" value="b" data-correct="false" data-feedback="el dominio público no es la licencia del proyecto."><span>Dominio público</span></label>
+              <label class="opcion"><input type="radio" name="q5" value="c" data-correct="true" data-feedback="la licencia del proyecto es Creative Commons CC BY-NC 4.0."><span>Creative Commons CC BY-NC 4.0</span></label>
+              <label class="opcion"><input type="radio" name="q5" value="d" data-correct="false" data-feedback="CC BY-SA 4.0 permite usos comerciales y no corresponde a la licencia declarada."><span>Creative Commons CC BY-SA 4.0</span></label>
+            </div>
+            <p class="retroalimentacion"></p>
+          </fieldset>
+
+          <fieldset class="pregunta">
+            <legend>6. ¿Cómo deben numerarse los módulos y los subtemas para evitar el H01?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="q6" value="a" data-correct="true" data-feedback="los módulos se numeran del 1 al 4 y los subtemas del 1.0 al 4.5, con una estructura numerada y visible en el aula (solución al H01)."><span>Módulos 1 a 4 y subtemas 1.0 a 4.5</span></label>
+              <label class="opcion"><input type="radio" name="q6" value="b" data-correct="false" data-feedback="sin numeración se pierde el orden esperado y se repite el H01."><span>Sin numeración, solo títulos</span></label>
+              <label class="opcion"><input type="radio" name="q6" value="c" data-correct="false" data-feedback="la fecha de publicación no orienta la secuencia didáctica."><span>Por fecha de publicación</span></label>
+              <label class="opcion"><input type="radio" name="q6" value="d" data-correct="false" data-feedback="los nombres de los docentes son datos personales y no deben usarse para numerar."><span>Con los nombres de los docentes</span></label>
+            </div>
+            <p class="retroalimentacion"></p>
+          </fieldset>
+
+          <fieldset class="pregunta">
+            <legend>7. ¿Dónde se refuerzan las explicaciones sobre privacidad y seguridad (H09)?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="q7" value="a" data-correct="true" data-feedback="las infografías refuerzan las explicaciones sobre permisos, datos personales y configuración segura de cada herramienta (H09)."><span>En las infografías</span></label>
+              <label class="opcion"><input type="radio" name="q7" value="b" data-correct="false" data-feedback="el correo de bienvenida no reemplaza el refuerzo visual y permanente de las infografías."><span>Solo en el correo de bienvenida</span></label>
+              <label class="opcion"><input type="radio" name="q7" value="c" data-correct="false" data-feedback="la privacidad y la seguridad deben explicarse de forma explícita en los recursos."><span>En ningún recurso</span></label>
+              <label class="opcion"><input type="radio" name="q7" value="d" data-correct="false" data-feedback="el cuestionario final evalúa; no es el espacio donde se explica el tema."><span>Únicamente en el cuestionario final</span></label>
+            </div>
+            <p class="retroalimentacion"></p>
+          </fieldset>
+
+          <fieldset class="pregunta">
+            <legend>8. ¿Cuáles son los cuatro videos interactivos Lumi/H5P (v1) del proyecto?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="q8" value="a" data-correct="true" data-feedback="RI-01 a RI-04 son los 4 videos interactivos (uno por módulo temático); RI-05 y RI-06 son las 2 infografías interactivas Image Hotspots."><span>RI-01 WhatsApp, RI-02 Google Meet, RI-03 Google Drive y RI-04 Padlet</span></label>
+              <label class="opcion"><input type="radio" name="q8" value="b" data-correct="false" data-feedback="RI-05 y RI-06 son infografías interactivas Image Hotspots, no los cuatro videos."><span>RI-05 WhatsApp y RI-06 Google Meet</span></label>
+              <label class="opcion"><input type="radio" name="q8" value="c" data-correct="false" data-feedback="los 5 videos convencionales son MP4 subtitulados en Classroom; los interactivos Lumi/H5P son RI-01 a RI-04."><span>Los 5 videos convencionales subtitulados</span></label>
+              <label class="opcion"><input type="radio" name="q8" value="d" data-correct="false" data-feedback="faltan RI-03 Google Drive y RI-04 Padlet."><span>Solo RI-01 WhatsApp y RI-02 Google Meet</span></label>
+            </div>
+            <p class="retroalimentacion"></p>
+          </fieldset>
+
+          <fieldset class="pregunta">
+            <legend>9. ¿Cuál es el contraste mínimo de texto que exige WCAG 2.2 AA?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="q9" value="a" data-correct="true" data-feedback="WCAG 2.2 AA exige un contraste mínimo de 4.5:1 para el texto normal, además de controles de al menos 44 px y foco visible."><span>4.5:1</span></label>
+              <label class="opcion"><input type="radio" name="q9" value="b" data-correct="false" data-feedback="3:1 es el mínimo para texto grande y componentes de interfaz, no para el texto normal."><span>3:1</span></label>
+              <label class="opcion"><input type="radio" name="q9" value="c" data-correct="false" data-feedback="7:1 corresponde al nivel AAA, no al AA."><span>7:1</span></label>
+              <label class="opcion"><input type="radio" name="q9" value="d" data-correct="false" data-feedback="WCAG 2.2 AA sí establece un mínimo de contraste para el texto."><span>No establece un mínimo</span></label>
+            </div>
+            <p class="retroalimentacion"></p>
+          </fieldset>
+
+          <fieldset class="pregunta">
+            <legend>10. ¿Qué decisión Gate se tomó tras el piloto v1?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="q10" value="a" data-correct="true" data-feedback="el piloto mostró 60,83 % en H5P (meta ≥ 80 %), por lo que el Gate decidió ajustar el producto (v1 → v2) antes de la implementación ampliada."><span>Ajustar el producto (v1 → v2) antes de la implementación ampliada</span></label>
+              <label class="opcion"><input type="radio" name="q10" value="b" data-correct="false" data-feedback="H5P quedó por debajo de la meta; implementar sin cambios no era viable."><span>Implementar sin cambios</span></label>
+              <label class="opcion"><input type="radio" name="q10" value="c" data-correct="false" data-feedback="el piloto mostró avances suficientes; se decidió ajustar, no cancelar."><span>Cancelar el proyecto</span></label>
+              <label class="opcion"><input type="radio" name="q10" value="d" data-correct="false" data-feedback="la decisión fue ajustar el producto antes de ampliar la implementación; no se planteó una muestra de 60 docentes."><span>Ampliar la muestra a 60 docentes</span></label>
+            </div>
+            <p class="retroalimentacion"></p>
+          </fieldset>
+
+          <div class="puntaje" id="puntajeAuto" role="status" aria-live="polite" aria-atomic="true">
+            <strong id="puntajeTexto">Aciertos: 0 de 10</strong>
+            <span id="respondidasTexto">0 de 10 preguntas respondidas</span>
+          </div>
+          <div class="acciones">
+            <button type="button" class="btn btn-secundario" id="reiniciarAuto">Reiniciar autoevaluación</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <nav class="nav-pasos" aria-label="Navegación entre secciones">
+      <button type="button" class="btn btn-secundario" id="btnAnterior">Anterior</button>
+      <button type="button" class="btn btn-secundario" data-abrir-indice aria-haspopup="dialog" aria-controls="indiceDialog">Índice</button>
+      <button type="button" class="btn btn-primario" id="btnSiguiente">Siguiente</button>
+    </nav>
+
+  </main>
+</div>
+
+<dialog id="indiceDialog" aria-labelledby="indiceDialogTitulo">
+  <div class="dialogo-cabecera">
+    <h2 id="indiceDialogTitulo">Índice del manual</h2>
+    <button type="button" class="btn btn-secundario" id="cerrarIndice">Cerrar</button>
+  </div>
+  <div class="dialogo-cuerpo">
+    <nav aria-label="Secciones del manual en el índice emergente">
+      <ol class="indice-lista">
+        <li><a class="indice-enlace" href="#seccion-1" data-nav-target="seccion-1"><span class="indice-num" aria-hidden="true">01</span><span class="indice-texto">Inicio y arquitectura del ecosistema</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+        <li><a class="indice-enlace" href="#seccion-2" data-nav-target="seccion-2"><span class="indice-num" aria-hidden="true">02</span><span class="indice-texto">Organización en Google Classroom</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+        <li><a class="indice-enlace" href="#seccion-3" data-nav-target="seccion-3"><span class="indice-num" aria-hidden="true">03</span><span class="indice-texto">Diseño de infografías y PDF</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+        <li><a class="indice-enlace" href="#seccion-4" data-nav-target="seccion-4"><span class="indice-num" aria-hidden="true">04</span><span class="indice-texto">Producción de videos educativos subtitulados</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+        <li><a class="indice-enlace" href="#seccion-5" data-nav-target="seccion-5"><span class="indice-num" aria-hidden="true">05</span><span class="indice-texto">Videos interactivos en Lumi / H5P</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+        <li><a class="indice-enlace" href="#seccion-6" data-nav-target="seccion-6"><span class="indice-num" aria-hidden="true">06</span><span class="indice-texto">Infografías interactivas (Image Hotspots)</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+        <li><a class="indice-enlace" href="#seccion-7" data-nav-target="seccion-7"><span class="indice-num" aria-hidden="true">07</span><span class="indice-texto">Evaluación formativa, accesibilidad y licencias</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+        <li><a class="indice-enlace" href="#seccion-8" data-nav-target="seccion-8"><span class="indice-num" aria-hidden="true">08</span><span class="indice-texto">Lo que nos enseñó el piloto</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+        <li><a class="indice-enlace" href="#seccion-9" data-nav-target="seccion-9"><span class="indice-num" aria-hidden="true">09</span><span class="indice-texto">Herramientas prácticas y autoevaluación docente</span><span class="visitada" hidden><span aria-hidden="true">✓</span> Visitada</span></a></li>
+      </ol>
+    </nav>
+  </div>
+</dialog>
+
+<dialog id="mensajeDialog" class="swal" role="alertdialog" aria-labelledby="mensajeTitulo" aria-describedby="mensajeTexto">
+  <div class="swal-caja">
+    <div class="swal-icono" id="mensajeIcono" aria-hidden="true">i</div>
+    <h2 id="mensajeTitulo"></h2>
+    <p class="swal-texto" id="mensajeTexto"></p>
+    <p class="swal-pista" id="mensajePista" hidden></p>
+    <div class="swal-botones" id="mensajeBotones"></div>
+  </div>
+</dialog>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>Versión 1.0</strong><span class="separador" aria-hidden="true">|</span>Fecha: Diciembre 2026<span class="separador" aria-hidden="true">|</span>Equipo: Natali Huillca, David Lupaca, Erick Cruz (UNSA – Maestría en Ciencias: Informática)<span class="separador" aria-hidden="true">|</span>Licencia: CC BY-NC 4.0</p>
+    <p class="pie-decl">«Elaborado con apoyo de IA generativa; estructura, cifras y contenidos verificados por el equipo».</p>
+    <p><a href="#contenido">Volver al contenido del manual</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var ids = ["seccion-1", "seccion-2", "seccion-3", "seccion-4", "seccion-5", "seccion-6", "seccion-7", "seccion-8", "seccion-9"];
+  var secciones = ids.map(function (id) { return document.getElementById(id); });
+  var enlaces = Array.prototype.slice.call(document.querySelectorAll("[data-nav-target]"));
+  var visitadas = new Set();
+  var actual = 0;
+
+  var posicionActual = document.getElementById("posicionActual");
+  var progresoTxt = document.getElementById("progresoTxt");
+  var progresoBarra = document.getElementById("progresoBarra");
+  var progresoFill = document.getElementById("progresoFill");
+  var btnAnterior = document.getElementById("btnAnterior");
+  var btnSiguiente = document.getElementById("btnSiguiente");
+  var dialogo = document.getElementById("indiceDialog");
+  var cerrarIndice = document.getElementById("cerrarIndice");
+
+  function porcentaje(n) {
+    return Math.round((n / ids.length) * 100);
+  }
+
+  function pintar() {
+    enlaces.forEach(function (enlace) {
+      var objetivo = enlace.getAttribute("data-nav-target");
+      if (objetivo === ids[actual]) {
+        enlace.setAttribute("aria-current", "page");
+      } else {
+        enlace.removeAttribute("aria-current");
+      }
+      var etiqueta = enlace.querySelector(".visitada");
+      if (etiqueta) {
+        etiqueta.hidden = !visitadas.has(objetivo);
+      }
+    });
+
+    secciones.forEach(function (seccion, indice) {
+      var etiqueta = seccion.querySelector(".estado-visita");
+      if (etiqueta) {
+        etiqueta.hidden = !visitadas.has(ids[indice]);
+      }
+    });
+
+    var total = visitadas.size;
+    var pct = porcentaje(total);
+    posicionActual.textContent = "Sección " + (actual + 1) + " de " + ids.length;
+    progresoTxt.textContent = total + " de " + ids.length + " secciones visitadas (" + pct + " %)";
+    progresoBarra.setAttribute("aria-valuenow", String(total));
+    progresoBarra.setAttribute("aria-valuetext", total + " de " + ids.length + " secciones visitadas (" + pct + " %)");
+    progresoFill.style.width = pct + "%";
+
+    btnAnterior.disabled = actual === 0;
+    btnSiguiente.disabled = actual === ids.length - 1;
+  }
+
+  function mostrar(indice, opciones) {
+    opciones = opciones || {};
+    actual = Math.max(0, Math.min(ids.length - 1, indice));
+
+    secciones.forEach(function (seccion, i) {
+      seccion.hidden = i !== actual;
+    });
+
+    visitadas.add(ids[actual]);
+    pintar();
+
+    if (opciones.actualizarHash !== false) {
+      try {
+        history.replaceState(null, "", "#" + ids[actual]);
+      } catch (error) {}
+    }
+
+    var titulo = secciones[actual].querySelector("h2");
+    if (opciones.foco !== false && titulo) {
+      titulo.focus({ preventScroll: true });
+    }
+
+    if (opciones.scroll !== false) {
+      var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reducido ? "auto" : "smooth" });
+    }
+  }
+
+  enlaces.forEach(function (enlace) {
+    enlace.addEventListener("click", function (evento) {
+      evento.preventDefault();
+      var indice = ids.indexOf(enlace.getAttribute("data-nav-target"));
+      if (dialogo.open) {
+        dialogo.close();
+      }
+      if (indice >= 0) {
+        mostrar(indice);
+      }
+    });
+  });
+
+  btnAnterior.addEventListener("click", function () {
+    mostrar(actual - 1);
+  });
+
+  btnSiguiente.addEventListener("click", function () {
+    mostrar(actual + 1);
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-abrir-indice]")).forEach(function (boton) {
+    boton.addEventListener("click", function () {
+      if (typeof dialogo.showModal === "function") {
+        dialogo.showModal();
+      } else {
+        dialogo.setAttribute("open", "");
+      }
+    });
+  });
+
+  cerrarIndice.addEventListener("click", function () {
+    dialogo.close();
+  });
+
+  dialogo.addEventListener("click", function (evento) {
+    if (evento.target === dialogo) {
+      dialogo.close();
+    }
+  });
+
+  var listaCotejo = document.getElementById("listaCotejo");
+  var criterios = Array.prototype.slice.call(listaCotejo.querySelectorAll("input[type=checkbox]"));
+  var contadorCotejo = document.getElementById("contadorCotejo");
+  var barraCotejo = document.getElementById("barraCotejo");
+  var fillCotejo = document.getElementById("fillCotejo");
+
+  function actualizarCotejo() {
+    var cumplidos = criterios.filter(function (criterio) { return criterio.checked; }).length;
+    var pct = Math.round((cumplidos / criterios.length) * 100);
+    contadorCotejo.textContent = cumplidos + " de " + criterios.length + " criterios cumplidos – " + pct + " %";
+    barraCotejo.setAttribute("aria-valuenow", String(cumplidos));
+    barraCotejo.setAttribute("aria-valuetext", cumplidos + " de " + criterios.length + " criterios cumplidos (" + pct + " %)");
+    fillCotejo.style.width = pct + "%";
+  }
+
+  criterios.forEach(function (criterio) {
+    criterio.addEventListener("change", actualizarCotejo);
+  });
+
+  document.getElementById("reiniciarCotejo").addEventListener("click", function () {
+    criterios.forEach(function (criterio) { criterio.checked = false; });
+    actualizarCotejo();
+  });
+
+  actualizarCotejo();
+
+  var formularioCalculo = document.getElementById("calculadora");
+  var campoVideos = document.getElementById("numVideos");
+  var campoInfografias = document.getElementById("numInfografias");
+  var campoPreguntas = document.getElementById("numPreguntas");
+  var resultadoCalculo = document.getElementById("resultadoCalculo");
+  var resultadoTitulo = document.getElementById("resultadoTitulo");
+  var resultadoDetalle = document.getElementById("resultadoDetalle");
+  var resultadoEstado = document.getElementById("resultadoEstado");
+  var temporizadorCalculo = null;
+
+  function enteroNoNegativo(campo) {
+    var valor = parseInt(campo.value, 10);
+    if (!isFinite(valor) || valor < 0) {
+      return 0;
+    }
+    return Math.min(valor, 50);
+  }
+
+  function formatearMinutos(valor) {
+    return valor.toLocaleString("es-PE", { maximumFractionDigits: 1 });
+  }
+
+  function calcularTiempo() {
+    var videos = enteroNoNegativo(campoVideos);
+    var infografias = enteroNoNegativo(campoInfografias);
+    var preguntas = enteroNoNegativo(campoPreguntas);
+    var tiempoVideos = videos * 1.5;
+    var tiempoInfografias = infografias * 2;
+    var tiempoPreguntas = preguntas * 1;
+    var total = tiempoVideos + tiempoInfografias + tiempoPreguntas;
+
+    resultadoCalculo.classList.remove("alerta");
+
+    if (total === 0) {
+      resultadoTitulo.textContent = "Tiempo estimado total: 0 min";
+      resultadoDetalle.textContent = "Ingresa al menos un microvideo, una infografía o una pregunta H5P para obtener una estimación.";
+      resultadoEstado.textContent = "Aún no hay recursos ingresados.";
+      return;
+    }
+
+    resultadoTitulo.textContent = "Tiempo estimado total: " + formatearMinutos(total) + " min";
+    resultadoDetalle.textContent = "Microvideos: " + formatearMinutos(tiempoVideos) + " min · Infografías: " + formatearMinutos(tiempoInfografias) + " min · Preguntas H5P: " + formatearMinutos(tiempoPreguntas) + " min.";
+
+    if (total <= 15) {
+      resultadoEstado.textContent = "✓ Óptimo: cumple el principio de microaprendizaje (≤ 15 min).";
+    } else {
+      resultadoCalculo.classList.add("alerta");
+      resultadoEstado.textContent = "! Alerta de sobrecarga cognitiva: supera los 15 min (H10). Reduce recursos o divide el módulo en dos sesiones.";
+    }
+  }
+
+  function programarCalculo() {
+    window.clearTimeout(temporizadorCalculo);
+    temporizadorCalculo = window.setTimeout(calcularTiempo, 250);
+  }
+
+  [campoVideos, campoInfografias, campoPreguntas].forEach(function (campo) {
+    campo.addEventListener("input", programarCalculo);
+  });
+
+  formularioCalculo.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    calcularTiempo();
+  });
+
+  document.getElementById("reiniciarCalculo").addEventListener("click", function () {
+    formularioCalculo.reset();
+    calcularTiempo();
+  });
+
+  calcularTiempo();
+
+  var formularioAuto = document.getElementById("autoevaluacion");
+  var preguntasAuto = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"];
+  var puntajeTexto = document.getElementById("puntajeTexto");
+  var respondidasTexto = document.getElementById("respondidasTexto");
+  var radiosAuto = Array.prototype.slice.call(formularioAuto.querySelectorAll("input[type=radio]"));
+
+  function actualizarPuntaje() {
+    var respondidas = 0;
+    var correctas = 0;
+
+    preguntasAuto.forEach(function (nombre) {
+      var seleccionada = formularioAuto.querySelector('input[name="' + nombre + '"]:checked');
+      if (seleccionada) {
+        respondidas += 1;
+        if (seleccionada.getAttribute("data-correct") === "true") {
+          correctas += 1;
+        }
+      }
+    });
+
+    if (respondidas === preguntasAuto.length) {
+      puntajeTexto.textContent = "Puntaje final: " + correctas + " de " + preguntasAuto.length;
+    } else {
+      puntajeTexto.textContent = "Aciertos: " + correctas + " de " + preguntasAuto.length;
+    }
+    respondidasTexto.textContent = respondidas + " de " + preguntasAuto.length + " preguntas respondidas";
+  }
+
+  radiosAuto.forEach(function (radio) {
+    radio.addEventListener("change", function () {
+      var pregunta = radio.closest("fieldset");
+      var retroalimentacion = pregunta.querySelector(".retroalimentacion");
+      var esCorrecta = radio.getAttribute("data-correct") === "true";
+
+      pregunta.querySelectorAll(".opcion").forEach(function (opcion) {
+        opcion.classList.remove("seleccionada");
+      });
+      radio.closest(".opcion").classList.add("seleccionada");
+
+      retroalimentacion.className = "retroalimentacion " + (esCorrecta ? "ok" : "no");
+      retroalimentacion.textContent = (esCorrecta ? "Correcto: " : "Incorrecto: ") + radio.getAttribute("data-feedback");
+
+      actualizarPuntaje();
+    });
+  });
+
+  document.getElementById("reiniciarAuto").addEventListener("click", function () {
+    formularioAuto.reset();
+    formularioAuto.querySelectorAll(".retroalimentacion").forEach(function (retro) {
+      retro.textContent = "";
+      retro.className = "retroalimentacion";
+    });
+    formularioAuto.querySelectorAll(".opcion").forEach(function (opcion) {
+      opcion.classList.remove("seleccionada");
+    });
+    actualizarPuntaje();
+  });
+
+  actualizarPuntaje();
+
+  var hashInicial = (window.location.hash || "").replace("#", "");
+  var indiceInicial = ids.indexOf(hashInicial);
+  mostrar(indiceInicial >= 0 ? indiceInicial : 0, { foco: false, scroll: false });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var quizzes = Array.prototype.slice.call(document.querySelectorAll(".mini-quiz"));
+
+  quizzes.forEach(function (quiz) {
+    var botones = Array.prototype.slice.call(quiz.querySelectorAll(".btn-opcion"));
+    var retroalimentacion = quiz.querySelector(".retro-mini");
+
+    botones.forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        var esCorrecta = boton.getAttribute("data-correct") === "true";
+
+        botones.forEach(function (otro) {
+          otro.setAttribute("aria-pressed", "false");
+          otro.classList.remove("seleccionada");
+        });
+
+        boton.setAttribute("aria-pressed", "true");
+        boton.classList.add("seleccionada");
+        retroalimentacion.className = "retro-mini " + (esCorrecta ? "ok" : "no");
+        retroalimentacion.textContent = (esCorrecta ? "Correcto: " : "Incorrecto: ") + boton.getAttribute("data-feedback");
+      });
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var dialogo = document.getElementById("mensajeDialog");
+  var icono = document.getElementById("mensajeIcono");
+  var titulo = document.getElementById("mensajeTitulo");
+  var texto = document.getElementById("mensajeTexto");
+  var pista = document.getElementById("mensajePista");
+  var contenedorBotones = document.getElementById("mensajeBotones");
+  var resolverActual = null;
+
+  function cerrarMensaje(valor) {
+    if (!dialogo.open) return;
+    var resolver = resolverActual;
+    resolverActual = null;
+    document.body.classList.remove("swal-abierto");
+    dialogo.close();
+    if (resolver) resolver(valor);
+  }
+
+  function mostrarMensaje(config) {
+    return new Promise(function (resolve) {
+      if (dialogo.open) {
+        var anterior = resolverActual;
+        resolverActual = null;
+        dialogo.close();
+        if (anterior) anterior("reemplazado");
+      }
+
+      resolverActual = resolve;
+      var tipo = config.tipo || "info";
+      dialogo.className = "swal swal-" + tipo;
+      icono.textContent = config.icono || (tipo === "success" ? "✓" : "!");
+      titulo.textContent = config.titulo;
+      texto.textContent = config.texto;
+
+      if (config.pista) {
+        pista.hidden = false;
+        pista.textContent = config.pista;
+        dialogo.setAttribute("aria-describedby", "mensajeTexto mensajePista");
+      } else {
+        pista.hidden = true;
+        pista.textContent = "";
+        dialogo.setAttribute("aria-describedby", "mensajeTexto");
+      }
+
+      contenedorBotones.textContent = "";
+      (config.botones || []).forEach(function (boton) {
+        var elemento = document.createElement("button");
+        elemento.type = "button";
+        elemento.className = "swal-btn swal-btn-" + (boton.clase || "blanco");
+        elemento.textContent = boton.texto;
+        elemento.addEventListener("click", function () {
+          cerrarMensaje(boton.valor || "cerrar");
+        });
+        contenedorBotones.appendChild(elemento);
+      });
+
+      dialogo.showModal();
+      document.body.classList.add("swal-abierto");
+      var primero = contenedorBotones.querySelector(".swal-btn");
+      if (primero) primero.focus();
+    });
+  }
+
+  dialogo.addEventListener("cancel", function (evento) {
+    evento.preventDefault();
+    cerrarMensaje("cancelar");
+  });
+
+  dialogo.addEventListener("keydown", function (evento) {
+    if (evento.key !== "Tab") return;
+    var botones = Array.prototype.slice.call(contenedorBotones.querySelectorAll("button:not([disabled])"));
+    if (!botones.length) return;
+    var primero = botones[0];
+    var ultimo = botones[botones.length - 1];
+    if (evento.shiftKey && document.activeElement === primero) {
+      evento.preventDefault();
+      ultimo.focus();
+    } else if (!evento.shiftKey && document.activeElement === ultimo) {
+      evento.preventDefault();
+      primero.focus();
+    }
+  });
+
+  dialogo.addEventListener("close", function () {
+    document.body.classList.remove("swal-abierto");
+    if (resolverActual) {
+      var resolver = resolverActual;
+      resolverActual = null;
+      resolver("cerrar");
+    }
+  });
+
+  function prefijo(correcta) {
+    return correcta ? "Correcto: " : "Incorrecto: ";
+  }
+
+  document.querySelectorAll(".mini-quiz").forEach(function (quiz) {
+    quiz.addEventListener("click", function (evento) {
+      var boton = evento.target.closest(".btn-opcion");
+      if (!boton || !quiz.contains(boton)) return;
+      var correcta = boton.getAttribute("data-correct") === "true";
+      var seccion = boton.closest("section");
+
+      mostrarMensaje({
+        tipo: correcta ? "success" : "warning",
+        icono: correcta ? "✓" : "!",
+        titulo: correcta ? "¡Muy bien!" : "Casi lo tienes",
+        texto: prefijo(correcta) + boton.getAttribute("data-feedback"),
+        pista: correcta
+          ? "Puedes continuar con la siguiente sección."
+          : "Vuelve a leer la explicación y prueba otra alternativa.",
+        botones: correcta
+          ? [{ texto: "¡Entendido!", valor: "cerrar", clase: "verde" }, { texto: "Repasar", valor: "repasar", clase: "blanco" }]
+          : [{ texto: "Reintentar", valor: "reintentar", clase: "ambar" }, { texto: "Ver explicación", valor: "repasar", clase: "blanco" }]
+      }).then(function (valor) {
+        if (valor === "reintentar") {
+          boton.focus();
+        } else if (valor === "repasar" && seccion) {
+          var bloque = seccion.querySelector(".bloque-contenido");
+          if (bloque) {
+            bloque.scrollIntoView({ behavior: "smooth", block: "center" });
+            var encabezado = bloque.querySelector("h3");
+            if (encabezado) {
+              encabezado.setAttribute("tabindex", "-1");
+              encabezado.focus({ preventScroll: true });
+            }
+          }
+        }
+      });
+    });
+  });
+
+  var formularioAuto = document.getElementById("autoevaluacion");
+  if (formularioAuto) {
+    formularioAuto.addEventListener("change", function (evento) {
+      var radio = evento.target;
+      if (!radio.matches('input[type="radio"]')) return;
+      var fieldset = radio.closest("fieldset.pregunta");
+      if (!fieldset) return;
+      var fieldsets = Array.prototype.slice.call(formularioAuto.querySelectorAll("fieldset.pregunta"));
+      var indice = fieldsets.indexOf(fieldset);
+      var siguiente = fieldsets[indice + 1];
+      var correcta = radio.getAttribute("data-correct") === "true";
+
+      mostrarMensaje({
+        tipo: correcta ? "success" : "warning",
+        icono: correcta ? "✓" : "!",
+        titulo: correcta ? "¡Respuesta correcta!" : "Revisa esta respuesta",
+        texto: prefijo(correcta) + radio.getAttribute("data-feedback"),
+        pista: correcta
+          ? (siguiente ? "Avanza a la siguiente pregunta para completar tu autoevaluación." : "Revisa tu puntaje final y reflexiona sobre lo aprendido.")
+          : "Lee la explicación y elige otra alternativa; tu puntaje se actualizará automáticamente.",
+        botones: correcta
+          ? [{ texto: siguiente ? "Siguiente pregunta" : "Ver mi puntaje", valor: "siguiente", clase: "verde" }, { texto: "Cerrar", valor: "cerrar", clase: "blanco" }]
+          : [{ texto: "Reintentar", valor: "reintentar", clase: "ambar" }, { texto: "Cerrar", valor: "cerrar", clase: "blanco" }]
+      }).then(function (valor) {
+        if (valor === "siguiente") {
+          if (siguiente) {
+            var primerRadio = siguiente.querySelector('input[type="radio"]');
+            if (primerRadio) primerRadio.focus();
+          } else {
+            var puntaje = document.getElementById("puntajeAuto");
+            var reiniciar = document.getElementById("reiniciarAuto");
+            if (puntaje) puntaje.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (reiniciar) reiniciar.focus();
+          }
+        } else if (valor === "reintentar") {
+          var primero = fieldset.querySelector('input[type="radio"]');
+          if (primero) primero.focus();
+        }
+      });
+    });
+  }
+
+  var formularioCalculo = document.getElementById("calculadora");
+  if (formularioCalculo) {
+    formularioCalculo.addEventListener("submit", function () {
+      function numero(id) {
+        var valor = parseInt(document.getElementById(id).value, 10);
+        return isFinite(valor) && valor > 0 ? Math.min(valor, 50) : 0;
+      }
+
+      var total = numero("numVideos") * 1.5 + numero("numInfografias") * 2 + numero("numPreguntas");
+      var totalTexto = total.toLocaleString("es-PE", { maximumFractionDigits: 1 });
+
+      if (total === 0) {
+        mostrarMensaje({
+          tipo: "info",
+          icono: "i",
+          titulo: "Aún no hay recursos",
+          texto: "Ingresa al menos un microvideo, una infografía o una pregunta H5P para calcular el tiempo.",
+          pista: "Tiempos de referencia: microvideo 1,5 min; infografía 2 min; pregunta H5P 1 min.",
+          botones: [{ texto: "Agregar recursos", valor: "ajustar", clase: "verde" }, { texto: "Cerrar", valor: "cerrar", clase: "blanco" }]
+        }).then(function (valor) {
+          if (valor === "ajustar") document.getElementById("numVideos").focus();
+        });
+        return;
+      }
+
+      var optimo = total <= 15;
+      mostrarMensaje({
+        tipo: optimo ? "success" : "warning",
+        icono: optimo ? "✓" : "!",
+        titulo: optimo ? "¡Tiempo óptimo!" : "Cuidado con la sobrecarga",
+        texto: optimo
+          ? "Tu módulo suma " + totalTexto + " min, dentro del límite de microaprendizaje."
+          : "Tu módulo suma " + totalTexto + " min y supera el límite de 15 min (H10).",
+        pista: optimo
+          ? "Mantén el total en 15 min o menos para cuidar la atención del docente."
+          : "Reduce recursos o divide el módulo en dos sesiones para evitar la sobrecarga cognitiva.",
+        botones: optimo
+          ? [{ texto: "¡Genial!", valor: "cerrar", clase: "verde" }, { texto: "Seguir ajustando", valor: "ajustar", clase: "blanco" }]
+          : [{ texto: "Ajustar recursos", valor: "ajustar", clase: "ambar" }, { texto: "Cerrar", valor: "cerrar", clase: "blanco" }]
+      }).then(function (valor) {
+        if (valor === "ajustar") document.getElementById("numVideos").focus();
+      });
+    });
+  }
+
+  var listaCotejo = document.getElementById("listaCotejo");
+  if (listaCotejo) {
+    var criterios = Array.prototype.slice.call(listaCotejo.querySelectorAll('input[type="checkbox"]'));
+    var celebrado = false;
+
+    listaCotejo.addEventListener("change", function (evento) {
+      if (!evento.target.matches('input[type="checkbox"]')) return;
+      var cumplidos = criterios.filter(function (criterio) { return criterio.checked; }).length;
+
+      if (cumplidos === criterios.length && !celebrado) {
+        celebrado = true;
+        mostrarMensaje({
+          tipo: "success",
+          icono: "✓",
+          titulo: "¡Lista completa!",
+          texto: "Cumpliste los 10 criterios de accesibilidad y calidad del manual.",
+          pista: "Puedes reiniciar la lista para revisar otro módulo o mantenerla como evidencia de tu revisión.",
+          botones: [{ texto: "¡Excelente!", valor: "cerrar", clase: "verde" }, { texto: "Revisar de nuevo", valor: "revisar", clase: "blanco" }]
+        }).then(function (valor) {
+          if (valor === "revisar" && criterios.length) criterios[0].focus();
+        });
+      } else if (cumplidos < criterios.length) {
+        celebrado = false;
+      }
+    });
+
+    var reiniciarCotejo = document.getElementById("reiniciarCotejo");
+    if (reiniciarCotejo) {
+      reiniciarCotejo.addEventListener("click", function () {
+        celebrado = false;
+      });
+    }
+  }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var cqForm = document.getElementById("cqForm");
+  if (!cqForm) return;
+
+  var cqExplicaciones = {
+    "cq-q1": {
+      correcta: "4: WhatsApp, Google Meet, Google Drive y Padlet",
+      explica: "El ecosistema tiene 1 módulo introductorio y 4 módulos temáticos (20 subtemas en total). Canva es una herramienta de diseño, no un módulo."
+    },
+    "cq-q2": {
+      correcta: "ljhk7k3e",
+      explica: "El aula virtual está en Google Classroom y el código de la clase es ljhk7k3e."
+    },
+    "cq-q3": {
+      correcta: "Subtítulos revisados y pistas VTT",
+      explica: "Los subtítulos y las pistas VTT permiten seguir el video sin depender del audio (H06 y H11). La transcripción automática sin revisión puede contener errores."
+    },
+    "cq-q4": {
+      correcta: "H5P con 60,83 %",
+      explica: "H5P quedó en 60,83 %, por debajo de la meta de 80 %, y motivó el ajuste v1 → v2. Google Forms (87,50 %), Google Classroom (95,00 %) y la participación (100,00 %) superaron la meta."
+    },
+    "cq-q5": {
+      correcta: "Creative Commons CC BY-NC 4.0",
+      explica: "La licencia declarada del proyecto es Creative Commons CC BY-NC 4.0 (reconocimiento, no comercial)."
+    },
+    "cq-q6": {
+      correcta: "Módulos 1 a 4 y subtemas 1.0 a 4.5",
+      explica: "Los módulos se numeran del 1 al 4 y los subtemas del 1.0 al 4.5, con una estructura numerada y visible en el aula (solución al H01)."
+    },
+    "cq-q7": {
+      correcta: "En las infografías",
+      explica: "Las infografías refuerzan las explicaciones sobre permisos, datos personales y configuración segura de cada herramienta (H09)."
+    },
+    "cq-q8": {
+      correcta: "RI-01 WhatsApp, RI-02 Google Meet, RI-03 Google Drive y RI-04 Padlet",
+      explica: "RI-01 a RI-04 son los 4 videos interactivos (uno por módulo temático); RI-05 y RI-06 son las 2 infografías interactivas Image Hotspots."
+    },
+    "cq-q9": {
+      correcta: "4.5:1",
+      explica: "WCAG 2.2 AA exige un contraste mínimo de 4.5:1 para el texto normal, además de controles de al menos 44 px y foco visible."
+    },
+    "cq-q10": {
+      correcta: "Ajustar el producto (v1 → v2) antes de la implementación ampliada",
+      explica: "El piloto mostró 60,83 % en H5P (meta ≥ 80 %), por lo que el Gate decidió ajustar el producto (v1 → v2) antes de la implementación ampliada."
+    }
+  };
+
+  var cqCodigo = document.getElementById("cqCodigo");
+  var cqError = document.getElementById("cqError");
+  var cqReiniciar = document.getElementById("cqReiniciar");
+  var cqDescargar = document.getElementById("cqDescargar");
+  var cqResumen = document.getElementById("cqResumen");
+  var cqPuntaje = document.getElementById("cqPuntaje");
+  var cqDetalle = document.getElementById("cqDetalle");
+  var cqPreguntas = Array.prototype.slice.call(cqForm.querySelectorAll(".cq-pregunta"));
+  var cqUltimos = null;
+
+  var cqEstadisticas = document.getElementById("cqEstadisticas");
+  var cqScorecards = document.getElementById("cqScorecards");
+  var cqGraficaMeta = document.getElementById("cqGraficaMeta");
+  var cqGraficaPreguntas = document.getElementById("cqGraficaPreguntas");
+  var cqTablaEstadisticas = document.getElementById("cqTablaEstadisticas");
+  var cqBtnBorrarHistorial = document.getElementById("cqBtnBorrarHistorial");
+  var cqEstadoHistorial = document.getElementById("cqEstadoHistorial");
+  var CQ_CLAVE_HISTORIAL = "hdtp_autoevaluacion_historial_v1";
+  var CQ_META_PORCENTAJE = 80;
+  var cqHistorial = cqCargarHistorial();
+
+  function cqMostrarError(texto) {
+    cqError.textContent = texto;
+    cqError.hidden = false;
+  }
+
+  function cqLimpiarError() {
+    cqError.textContent = "";
+    cqError.hidden = true;
+  }
+
+  function cqFechaISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+
+  function cqTextoOpcion(input) {
+    var label = input.closest("label");
+    return label ? label.textContent.trim() : input.value;
+  }
+
+  function cqXmlEscape(valor) {
+    return String(valor == null ? "" : valor)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function cqColumna(n) {
+    var s = "";
+    while (n > 0) {
+      var r = (n - 1) % 26;
+      s = String.fromCharCode(65 + r) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+
+  var cqCrcTabla = null;
+  function cqCrc32(bytes) {
+    if (!cqCrcTabla) {
+      cqCrcTabla = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        cqCrcTabla[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = cqCrcTabla[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function cqZip(files) {
+    var partes = [];
+    var central = [];
+    var offset = 0;
+    files.forEach(function (f) {
+      var nombre = new TextEncoder().encode(f.name);
+      var datos = f.data;
+      var crc = cqCrc32(datos);
+      var tam = datos.length;
+
+      var local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0, true);
+      local.setUint16(8, 0, true);
+      local.setUint16(10, 0, true);
+      local.setUint16(12, 0x21, true);
+      local.setUint32(14, crc, true);
+      local.setUint32(18, tam, true);
+      local.setUint32(22, tam, true);
+      local.setUint16(26, nombre.length, true);
+      local.setUint16(28, 0, true);
+      partes.push(new Uint8Array(local.buffer), nombre, datos);
+
+      var dir = new DataView(new ArrayBuffer(46));
+      dir.setUint32(0, 0x02014b50, true);
+      dir.setUint16(4, 20, true);
+      dir.setUint16(6, 20, true);
+      dir.setUint16(8, 0, true);
+      dir.setUint16(10, 0, true);
+      dir.setUint16(12, 0, true);
+      dir.setUint16(14, 0x21, true);
+      dir.setUint32(16, crc, true);
+      dir.setUint32(20, tam, true);
+      dir.setUint32(24, tam, true);
+      dir.setUint16(28, nombre.length, true);
+      dir.setUint16(30, 0, true);
+      dir.setUint16(32, 0, true);
+      dir.setUint16(34, 0, true);
+      dir.setUint16(36, 0, true);
+      dir.setUint32(38, 0, true);
+      dir.setUint32(42, offset, true);
+      central.push(new Uint8Array(dir.buffer), nombre);
+
+      offset += 30 + nombre.length + tam;
+    });
+
+    var tamCentral = central.reduce(function (a, b) { return a + b.length; }, 0);
+    var fin = new DataView(new ArrayBuffer(22));
+    fin.setUint32(0, 0x06054b50, true);
+    fin.setUint16(4, 0, true);
+    fin.setUint16(6, 0, true);
+    fin.setUint16(8, files.length, true);
+    fin.setUint16(10, files.length, true);
+    fin.setUint32(12, tamCentral, true);
+    fin.setUint32(16, offset, true);
+    fin.setUint16(20, 0, true);
+
+    return new Blob(partes.concat(central, [new Uint8Array(fin.buffer)]), {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    });
+  }
+
+  function cqCargarHistorial() {
+    try {
+      var crudo = window.localStorage.getItem(CQ_CLAVE_HISTORIAL);
+      if (!crudo) return [];
+      var datos = JSON.parse(crudo);
+      if (!Array.isArray(datos)) return [];
+      return datos.filter(function (r) {
+        return r && typeof r.porcentaje === "number" && typeof r.aciertos === "number" &&
+          typeof r.total === "number" && Array.isArray(r.respuestas);
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function cqGuardarHistorial() {
+    try {
+      window.localStorage.setItem(CQ_CLAVE_HISTORIAL, JSON.stringify(cqHistorial));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function cqFormatearPorcentaje(valor, decimales) {
+    var n = Number(valor) || 0;
+    if (decimales) {
+      var redondeado = Math.round(n * 10) / 10;
+      if (Math.abs(redondeado - Math.round(redondeado)) < 0.05) return String(Math.round(redondeado));
+      return redondeado.toFixed(1).replace(".", ",");
+    }
+    return String(Math.round(n));
+  }
+
+  function cqClaseBarra(pct) {
+    if (pct >= CQ_META_PORCENTAJE) return "cq-barra-ok";
+    if (pct >= 60) return "cq-barra-media";
+    return "cq-barra-baja";
+  }
+
+  function cqPintarBarras(contenedor, items) {
+    contenedor.innerHTML = "";
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      var etiqueta = document.createElement("span");
+      etiqueta.className = "cq-barra-etiqueta";
+      etiqueta.textContent = item.etiqueta;
+
+      var pista = document.createElement("span");
+      pista.className = "cq-barra-pista";
+      pista.setAttribute("aria-hidden", "true");
+      var relleno = document.createElement("span");
+      relleno.className = "cq-barra-relleno " + item.clase;
+      var ancho = Math.max(0, Math.min(100, item.pct));
+      relleno.style.width = ancho + "%";
+      pista.appendChild(relleno);
+      if (item.meta) {
+        var linea = document.createElement("span");
+        linea.className = "cq-barra-linea-meta";
+        pista.appendChild(linea);
+      }
+
+      var valor = document.createElement("span");
+      valor.className = "cq-barra-valor";
+      valor.textContent = item.valor;
+
+      li.appendChild(etiqueta);
+      li.appendChild(pista);
+      li.appendChild(valor);
+      contenedor.appendChild(li);
+    });
+  }
+
+  function cqCrearScore(valor, etiqueta, clase) {
+    var div = document.createElement("div");
+    div.className = "cq-score" + (clase ? " " + clase : "");
+    var spanValor = document.createElement("span");
+    spanValor.className = "cq-score-valor";
+    spanValor.textContent = valor;
+    var spanEtiqueta = document.createElement("span");
+    spanEtiqueta.className = "cq-score-etiqueta";
+    spanEtiqueta.textContent = etiqueta;
+    div.appendChild(spanValor);
+    div.appendChild(spanEtiqueta);
+    return div;
+  }
+
+  function cqDatosEstadisticos(registro, filas) {
+    var intentos = cqHistorial.length;
+    var suma = cqHistorial.reduce(function (acc, r) { return acc + r.porcentaje; }, 0);
+    var promedio = intentos ? suma / intentos : registro.porcentaje;
+    var preguntasEst = filas.map(function (f, i) {
+      var denom = 0;
+      var num = 0;
+      cqHistorial.forEach(function (r) {
+        if (r.respuestas[i]) {
+          denom += 1;
+          if (r.respuestas[i].correcta) num += 1;
+        }
+      });
+      if (!denom) {
+        denom = 1;
+        num = f.correcta ? 1 : 0;
+      }
+      return {
+        numero: Number(f.pregunta),
+        enunciado: f.enunciado,
+        correcta: f.correcta,
+        aciertos: num,
+        intentos: denom,
+        pct: (num / denom) * 100
+      };
+    });
+    return {
+      usuario: registro.usuario,
+      fecha: registro.fecha,
+      aciertos: registro.aciertos,
+      total: registro.total,
+      porcentaje: registro.porcentaje,
+      meta: CQ_META_PORCENTAJE,
+      estado: registro.porcentaje >= CQ_META_PORCENTAJE ? "Cumple" : "No cumple",
+      intentos: intentos,
+      promedio: promedio,
+      preguntas: preguntasEst
+    };
+  }
+
+  function cqRenderEstadisticas(registro, filas) {
+    var est = cqDatosEstadisticos(registro, filas);
+    var cumple = registro.porcentaje >= CQ_META_PORCENTAJE;
+
+    cqScorecards.innerHTML = "";
+    cqScorecards.appendChild(cqCrearScore(est.aciertos + " / " + est.total, "Aciertos de este intento"));
+    cqScorecards.appendChild(cqCrearScore(Math.round(est.porcentaje) + " %", "Porcentaje de aciertos", cumple ? "cq-score-ok" : "cq-score-alerta"));
+    cqScorecards.appendChild(cqCrearScore("≥ " + CQ_META_PORCENTAJE + " %", cumple ? "Cumple la meta" : "No cumple la meta", cumple ? "cq-score-ok" : "cq-score-alerta"));
+    cqScorecards.appendChild(cqCrearScore(String(est.intentos), est.intentos === 1 ? "Intento registrado" : "Intentos registrados"));
+
+    var itemsMeta = [{
+      etiqueta: "Tú",
+      pct: registro.porcentaje,
+      valor: Math.round(registro.porcentaje) + " %",
+      clase: cqClaseBarra(registro.porcentaje),
+      meta: true
+    }];
+    if (est.intentos > 1) {
+      itemsMeta.push({
+        etiqueta: "Grupo",
+        pct: est.promedio,
+        valor: cqFormatearPorcentaje(est.promedio, 1) + " %",
+        clase: cqClaseBarra(est.promedio),
+        meta: true
+      });
+    }
+    cqPintarBarras(cqGraficaMeta, itemsMeta);
+
+    cqPintarBarras(cqGraficaPreguntas, est.preguntas.map(function (p) {
+      return {
+        etiqueta: "P" + p.numero,
+        pct: p.pct,
+        valor: cqFormatearPorcentaje(p.pct, 1) + " % (" + p.aciertos + "/" + p.intentos + ")",
+        clase: cqClaseBarra(p.pct),
+        meta: true
+      };
+    }));
+
+    cqTablaEstadisticas.innerHTML = "";
+    est.preguntas.forEach(function (p, i) {
+      var tr = document.createElement("tr");
+      var tdNum = document.createElement("td");
+      tdNum.className = "cq-num";
+      tdNum.textContent = String(p.numero);
+      var tdPreg = document.createElement("td");
+      tdPreg.textContent = p.enunciado;
+      var tdRes = document.createElement("td");
+      var acerto = filas[i].correcta;
+      tdRes.className = acerto ? "cq-celda-ok" : "cq-celda-no";
+      tdRes.textContent = acerto ? "✓ Correcta" : "✗ Incorrecta";
+      var tdAciertos = document.createElement("td");
+      tdAciertos.className = "cq-num";
+      tdAciertos.textContent = p.aciertos + " / " + p.intentos;
+      var tdPct = document.createElement("td");
+      tdPct.className = "cq-num";
+      tdPct.textContent = cqFormatearPorcentaje(p.pct, 1) + " %";
+      tr.appendChild(tdNum);
+      tr.appendChild(tdPreg);
+      tr.appendChild(tdRes);
+      tr.appendChild(tdAciertos);
+      tr.appendChild(tdPct);
+      cqTablaEstadisticas.appendChild(tr);
+    });
+
+    cqEstadoHistorial.textContent = "";
+    cqEstadisticas.hidden = false;
+  }
+
+  function cqBorrarHistorialEstadistico() {
+    if (!cqUltimos) return;
+    var confirmar = window.confirm("Se borrarán los intentos acumulados en este dispositivo. ¿Quieres continuar?");
+    if (!confirmar) return;
+    cqHistorial = [cqUltimos.registro];
+    cqGuardarHistorial();
+    cqRenderEstadisticas(cqUltimos.registro, cqUltimos.filas);
+    cqEstadoHistorial.textContent = "Historial borrado. Se conserva únicamente el intento actual.";
+  }
+
+  function cqConstruirXLSX(filas, est) {
+    var encabezados = ["usuario", "fecha", "pregunta", "enunciado", "respuesta_elegida", "respuesta_correcta", "correcta"];
+    var rows = [];
+    rows.push('<row r="1">' + encabezados.map(function (h, i) {
+      return '<c r="' + cqColumna(i + 1) + '1" s="1" t="inlineStr"><is><t>' + cqXmlEscape(h) + '</t></is></c>';
+    }).join("") + '</row>');
+
+    filas.forEach(function (r, idx) {
+      var rowNum = idx + 2;
+      var valores = [r.usuario, r.fecha, Number(r.pregunta), r.enunciado, r.respuestaElegida, r.respuestaCorrecta, r.correcta ? 1 : 0];
+      var celdas = valores.map(function (v, ci) {
+        var ref = cqColumna(ci + 1) + rowNum;
+        if (typeof v === "number") {
+          return '<c r="' + ref + '" s="2"><v>' + v + '</v></c>';
+        }
+        return '<c r="' + ref + '" s="2" t="inlineStr"><is><t xml:space="preserve">' + cqXmlEscape(v) + '</t></is></c>';
+      }).join("");
+      rows.push('<row r="' + rowNum + '">' + celdas + '</row>');
+    });
+
+    var sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<cols>' +
+      '<col min="1" max="1" width="10" customWidth="1"/>' +
+      '<col min="2" max="2" width="12" customWidth="1"/>' +
+      '<col min="3" max="3" width="10" customWidth="1"/>' +
+      '<col min="4" max="4" width="60" customWidth="1"/>' +
+      '<col min="5" max="5" width="40" customWidth="1"/>' +
+      '<col min="6" max="6" width="40" customWidth="1"/>' +
+      '<col min="7" max="7" width="10" customWidth="1"/>' +
+      '</cols>' +
+      '<sheetData>' + rows.join("") + '</sheetData>' +
+      '</worksheet>';
+
+    var rowsEst = [];
+    var numFilaEst = 0;
+    function agregarFilaEst(celdas, encabezado) {
+      numFilaEst += 1;
+      rowsEst.push('<row r="' + numFilaEst + '">' + celdas.map(function (v, ci) {
+        var ref = cqColumna(ci + 1) + numFilaEst;
+        var estilo = encabezado ? 1 : 2;
+        if (typeof v === "number" && isFinite(v)) {
+          return '<c r="' + ref + '" s="' + estilo + '"><v>' + v + '</v></c>';
+        }
+        return '<c r="' + ref + '" s="' + estilo + '" t="inlineStr"><is><t xml:space="preserve">' + cqXmlEscape(v) + '</t></is></c>';
+      }).join("") + '</row>');
+    }
+
+    agregarFilaEst(["Indicador", "Valor"], true);
+    agregarFilaEst(["Usuario", est.usuario]);
+    agregarFilaEst(["Fecha", est.fecha]);
+    agregarFilaEst(["Aciertos de este intento", est.aciertos]);
+    agregarFilaEst(["Total de preguntas", est.total]);
+    agregarFilaEst(["Porcentaje de aciertos", Math.round(est.porcentaje)]);
+    agregarFilaEst(["Meta (%)", est.meta]);
+    agregarFilaEst(["Estado frente a la meta", est.estado]);
+    agregarFilaEst(["Intentos registrados", est.intentos]);
+    agregarFilaEst(["Promedio del grupo (%)", Number(est.promedio.toFixed(1))]);
+    agregarFilaEst(["Pregunta", "Enunciado", "Tu resultado (1 = correcta)", "Aciertos acumulados", "Intentos", "% acumulado"], true);
+    est.preguntas.forEach(function (p, i) {
+      agregarFilaEst([p.numero, p.enunciado, filas[i].correcta ? 1 : 0, p.aciertos, p.intentos, Number(p.pct.toFixed(1))]);
+    });
+
+    var sheet2Xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<cols>' +
+      '<col min="1" max="1" width="30" customWidth="1"/>' +
+      '<col min="2" max="2" width="60" customWidth="1"/>' +
+      '<col min="3" max="3" width="24" customWidth="1"/>' +
+      '<col min="4" max="4" width="20" customWidth="1"/>' +
+      '<col min="5" max="5" width="12" customWidth="1"/>' +
+      '<col min="6" max="6" width="20" customWidth="1"/>' +
+      '</cols>' +
+      '<sheetData>' + rowsEst.join("") + '</sheetData>' +
+      '</worksheet>';
+
+    var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<fonts count="2">' +
+      '<font><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
+      '<font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
+      '</fonts>' +
+      '<fills count="3">' +
+      '<fill><patternFill patternType="none"/></fill>' +
+      '<fill><patternFill patternType="gray125"/></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFE7EDF6"/><bgColor indexed="64"/></patternFill></fill>' +
+      '</fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="3">' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+      '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+      '</cellXfs>' +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+      '</styleSheet>';
+
+    var workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<sheets><sheet name="Resultados" sheetId="1" r:id="rId1"/><sheet name="Estadisticas" sheetId="2" r:id="rId2"/></sheets>' +
+      '</workbook>';
+
+    var workbookRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>' +
+      '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      '</Relationships>';
+
+    var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+      '</Relationships>';
+
+    var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+      '</Types>';
+
+    var enc = new TextEncoder();
+    return cqZip([
+      { name: "[Content_Types].xml", data: enc.encode(contentTypes) },
+      { name: "_rels/.rels", data: enc.encode(rels) },
+      { name: "xl/workbook.xml", data: enc.encode(workbookXml) },
+      { name: "xl/_rels/workbook.xml.rels", data: enc.encode(workbookRels) },
+      { name: "xl/styles.xml", data: enc.encode(stylesXml) },
+      { name: "xl/worksheets/sheet1.xml", data: enc.encode(sheetXml) },
+      { name: "xl/worksheets/sheet2.xml", data: enc.encode(sheet2Xml) }
+    ]);
+  }
+
+  function cqFinalizar(evento) {
+    if (evento) evento.preventDefault();
+    cqLimpiarError();
+
+    var codigo = cqCodigo.value.trim().toUpperCase();
+    if (!codigo) {
+      cqMostrarError("Ingresa tu código de participante (por ejemplo, U01) antes de finalizar.");
+      cqCodigo.focus();
+      return;
+    }
+    if (!/^[A-Z0-9-]{2,20}$/.test(codigo)) {
+      cqMostrarError("Ingresa solo tu código de participante (letras, números o guion; por ejemplo, U01), sin nombres, DNI ni correos.");
+      cqCodigo.focus();
+      return;
+    }
+    cqCodigo.value = codigo;
+
+    var sinResponder = [];
+    cqPreguntas.forEach(function (fieldset, i) {
+      if (!fieldset.querySelector('input[type="radio"]:checked')) sinResponder.push(i + 1);
+    });
+    if (sinResponder.length) {
+      cqMostrarError("Responde todas las preguntas antes de finalizar. Falta responder: " + sinResponder.join(", ") + ".");
+      var primero = cqPreguntas[sinResponder[0] - 1].querySelector('input[type="radio"]');
+      if (primero) primero.focus();
+      return;
+    }
+
+    var aciertos = 0;
+    var fecha = cqFechaISO();
+    var filas = [];
+
+    cqPreguntas.forEach(function (fieldset) {
+      var nombre = fieldset.querySelector('input[type="radio"]').name;
+      var elegido = fieldset.querySelector('input[type="radio"]:checked');
+      var correcto = fieldset.querySelector('input[type="radio"][data-correct="true"]');
+      var enunciado = fieldset.querySelector("legend").textContent.trim().replace(/^\d+\.\s*/, "");
+      var esCorrecta = elegido.getAttribute("data-correct") === "true";
+      var info = cqExplicaciones[nombre] || {
+        correcta: cqTextoOpcion(correcto),
+        explica: "Respuesta correcta: " + cqTextoOpcion(correcto) + "."
+      };
+
+      if (esCorrecta) aciertos += 1;
+
+      fieldset.querySelectorAll(".cq-opcion").forEach(function (label) {
+        label.classList.remove("es-correcta", "es-elegida-mal");
+        var input = label.querySelector("input");
+        if (input === correcto) label.classList.add("es-correcta");
+        if (input === elegido && !esCorrecta) label.classList.add("es-elegida-mal");
+        input.disabled = true;
+      });
+
+      var retro = fieldset.querySelector(".cq-retro");
+      retro.className = "cq-retro " + (esCorrecta ? "es-ok" : "es-no");
+      retro.innerHTML = "";
+      var pEstado = document.createElement("p");
+      pEstado.className = "cq-estado";
+      pEstado.innerHTML = esCorrecta ? '<span aria-hidden="true">✓</span> Correcta' : '<span aria-hidden="true">✗</span> Incorrecta';
+      var pCorrecta = document.createElement("p");
+      var strong = document.createElement("strong");
+      strong.textContent = info.correcta;
+      pCorrecta.appendChild(document.createTextNode("Respuesta correcta: "));
+      pCorrecta.appendChild(strong);
+      var pExplica = document.createElement("p");
+      pExplica.textContent = "¿Por qué? " + info.explica;
+      retro.appendChild(pEstado);
+      retro.appendChild(pCorrecta);
+      retro.appendChild(pExplica);
+      retro.hidden = false;
+
+      filas.push({
+        usuario: codigo,
+        fecha: fecha,
+        pregunta: fieldset.getAttribute("data-cq-pregunta"),
+        enunciado: enunciado,
+        respuestaElegida: cqTextoOpcion(elegido),
+        respuestaCorrecta: info.correcta,
+        correcta: esCorrecta
+      });
+    });
+
+    var total = cqPreguntas.length;
+    var porcentaje = Math.round((aciertos / total) * 100);
+
+    var registro = {
+      usuario: codigo,
+      fecha: fecha,
+      aciertos: aciertos,
+      total: total,
+      porcentaje: porcentaje,
+      respuestas: filas.map(function (r) {
+        return { pregunta: Number(r.pregunta), correcta: r.correcta };
+      })
+    };
+    cqHistorial.push(registro);
+    cqGuardarHistorial();
+
+    cqCodigo.disabled = true;
+    cqPuntaje.textContent = "Obtuviste " + aciertos + " de " + total + " aciertos (" + porcentaje + " %).";
+    cqDetalle.textContent = aciertos === total
+      ? "¡Excelente! Respondiste correctamente todas las preguntas."
+      : "Revisa la retroalimentación de cada pregunta para reforzar lo aprendido. Puedes pulsar «Reiniciar» para intentarlo de nuevo.";
+    cqResumen.hidden = false;
+
+    cqUltimos = { usuario: codigo, fecha: fecha, filas: filas, registro: registro };
+    cqDescargar.disabled = false;
+
+    cqRenderEstadisticas(registro, filas);
+
+    cqResumen.focus();
+  }
+
+  function cqDescargarExcel() {
+    if (!cqUltimos) return;
+    var est = cqDatosEstadisticos(cqUltimos.registro, cqUltimos.filas);
+    var blob = cqConstruirXLSX(cqUltimos.filas, est);
+    var url = URL.createObjectURL(blob);
+    var enlace = document.createElement("a");
+    enlace.href = url;
+    enlace.download = "resultados_autoevaluacion_" + cqUltimos.usuario + "_" + cqUltimos.fecha + ".xlsx";
+    document.body.appendChild(enlace);
+    enlace.click();
+    document.body.removeChild(enlace);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function cqReiniciarFormulario(enfocar) {
+    cqForm.reset();
+    cqLimpiarError();
+    cqCodigo.disabled = false;
+    cqPreguntas.forEach(function (fieldset) {
+      fieldset.querySelectorAll("input").forEach(function (input) { input.disabled = false; });
+      fieldset.querySelectorAll(".cq-opcion").forEach(function (label) {
+        label.classList.remove("es-correcta", "es-elegida-mal");
+      });
+      var retro = fieldset.querySelector(".cq-retro");
+      retro.hidden = true;
+      retro.textContent = "";
+      retro.className = "cq-retro";
+    });
+    cqResumen.hidden = true;
+    cqPuntaje.textContent = "";
+    cqDetalle.textContent = "";
+    cqEstadisticas.hidden = true;
+    cqScorecards.innerHTML = "";
+    cqGraficaMeta.innerHTML = "";
+    cqGraficaPreguntas.innerHTML = "";
+    cqTablaEstadisticas.innerHTML = "";
+    cqEstadoHistorial.textContent = "";
+    cqUltimos = null;
+    cqDescargar.disabled = true;
+    if (enfocar !== false) cqCodigo.focus();
+  }
+
+  cqForm.addEventListener("submit", cqFinalizar);
+  cqReiniciar.addEventListener("click", function () { cqReiniciarFormulario(true); });
+  cqDescargar.addEventListener("click", cqDescargarExcel);
+  cqBtnBorrarHistorial.addEventListener("click", cqBorrarHistorialEstadistico);
+  cqForm.addEventListener("input", function () {
+    if (!cqError.hidden) cqLimpiarError();
+  });
+
+  cqReiniciarFormulario(false);
+  window.addEventListener("pageshow", function () {
+    cqReiniciarFormulario(false);
+  });
+})();
+</script>
+</body>
+</html>
+
