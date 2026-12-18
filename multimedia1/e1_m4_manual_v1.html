@@ -11,6 +11,9 @@
   --azul: #1F3A68;
   --azul-oscuro: #142A4F;
   --azul-100: #E9EEF6;
+  --granate: #7B1E2B;
+  --granate-oscuro: #5C131E;
+  --granate-100: #F7E9EC;
   --fondo: #F6F8FB;
   --blanco: #ffffff;
   --ambar: #B45309;
@@ -78,7 +81,7 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--blanco);
   color: var(--azul);
   padding: .75rem 1rem;
-  border: 2px solid var(--azul);
+  border: 2px solid var(--granate);
   border-radius: 8px;
   font-weight: 700;
   text-decoration: none;
@@ -96,6 +99,7 @@ a:hover { text-decoration-thickness: 2px; }
   background: linear-gradient(135deg, #142A4F 0%, #1F3A68 55%, #2A4E86 100%);
   color: #ffffff;
   padding-block: 1.15rem;
+  border-bottom: 5px solid var(--granate);
 }
 
 .cabecera-inner {
@@ -140,7 +144,7 @@ a:hover { text-decoration-thickness: 2px; }
   min-height: 44px;
   min-width: 44px;
   padding: .55rem .95rem;
-  border: 2px solid var(--azul);
+  border: 2px solid var(--granate);
   border-radius: 10px;
   background: var(--blanco);
   color: var(--azul);
@@ -169,7 +173,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 .indice-caja {
   background: var(--blanco);
-  border: 1px solid var(--borde);
+  border: 2px solid var(--granate);
   border-radius: var(--radio);
   padding: .9rem;
   box-shadow: var(--sombra);
@@ -214,7 +218,7 @@ a:hover { text-decoration-thickness: 2px; }
 .indice-enlace[aria-current="page"] {
   background: var(--azul-100);
   color: var(--azul);
-  border-left-color: var(--azul);
+  border-left-color: var(--granate);
 }
 
 .indice-num {
@@ -235,7 +239,7 @@ a:hover { text-decoration-thickness: 2px; }
   align-items: center;
   gap: .2rem;
   padding: .04rem .4rem;
-  border: 1px solid #A9C0E0;
+  border: 1px solid var(--granate);
   border-radius: 999px;
   background: var(--azul-100);
   color: var(--azul);
@@ -247,7 +251,7 @@ a:hover { text-decoration-thickness: 2px; }
 .panel-progreso {
   margin-bottom: 1rem;
   padding: .9rem 1rem;
-  border: 1px solid var(--borde);
+  border: 2px solid var(--granate);
   border-radius: var(--radio);
   background: var(--blanco);
   box-shadow: var(--sombra);
@@ -282,7 +286,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 .seccion {
   padding: clamp(1rem, 2.5vw, 1.75rem);
-  border: 1px solid var(--borde);
+  border: 2px solid var(--granate);
   border-radius: var(--radio);
   background: var(--blanco);
   box-shadow: var(--sombra);
@@ -303,7 +307,7 @@ a:hover { text-decoration-thickness: 2px; }
   gap: .5rem 1rem;
   margin-bottom: 1rem;
   padding-bottom: .9rem;
-  border-bottom: 2px solid var(--azul-100);
+  border-bottom: 2px solid var(--granate);
 }
 
 .seccion-kicker {
@@ -328,7 +332,7 @@ a:hover { text-decoration-thickness: 2px; }
   gap: .3rem;
   margin: .2rem 0 0;
   padding: .22rem .65rem;
-  border: 1px solid #A9C0E0;
+  border: 1px solid var(--granate);
   border-radius: 999px;
   background: var(--azul-100);
   color: var(--azul);
@@ -340,7 +344,7 @@ a:hover { text-decoration-thickness: 2px; }
 .objetivo {
   margin: 0 0 .75rem;
   padding: .7rem .9rem;
-  border-left: 5px solid var(--azul);
+  border-left: 5px solid var(--granate);
   border-radius: 8px;
   background: var(--azul-100);
   color: var(--texto);
@@ -353,14 +357,14 @@ a:hover { text-decoration-thickness: 2px; }
 .actividad-corta {
   margin-top: 1rem;
   padding: 1rem 1.1rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--granate);
   border-radius: 10px;
 }
 
 .bloque-contenido { background: var(--blanco); }
 .ficha-ejemplo { background: #F6F8FB; }
 .alerta-error { background: var(--ambar-100); border-left: 5px solid var(--ambar); border-color: var(--ambar-borde); }
-.actividad-corta { background: #EDF2F9; border-left: 5px solid var(--azul); }
+.actividad-corta { background: #EDF2F9; border-left: 5px solid var(--granate); }
 
 .bloque-contenido h3,
 .ficha-ejemplo h3,
@@ -421,7 +425,7 @@ a:hover { text-decoration-thickness: 2px; }
 .contexto {
   margin-top: 1rem;
   padding: 1rem 1.1rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--granate);
   border-radius: 10px;
   background: var(--blanco);
 }
@@ -432,7 +436,7 @@ a:hover { text-decoration-thickness: 2px; }
 .tabla-wrap {
   margin-top: .75rem;
   overflow-x: auto;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--granate);
   border-radius: 10px;
 }
 table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: .95rem; }
@@ -446,7 +450,7 @@ caption {
   text-align: left;
 }
 th, td { padding: .65rem .8rem; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
-thead th { background: var(--azul-100); color: var(--azul); font-size: .86rem; }
+thead th { background: var(--azul-100); color: var(--azul); font-size: .86rem; border-bottom: 2px solid var(--granate); }
 tbody th { font-weight: 700; }
 tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -482,7 +486,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .componente {
   margin-top: 1.25rem;
   padding: 1.1rem;
-  border: 1px solid var(--borde);
+  border: 2px solid var(--granate);
   border-radius: var(--radio);
   background: var(--blanco);
   box-shadow: var(--sombra);
@@ -565,7 +569,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .pregunta {
   margin: .9rem 0 0;
   padding: .9rem 1rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--granate);
   border-radius: 10px;
   background: var(--blanco);
 }
@@ -794,15 +798,40 @@ body.swal-abierto { overflow: hidden; }
 
 .pie {
   margin-top: 1rem;
-  padding-block: 1.5rem;
-  background: var(--azul);
+  padding-block: 1.5rem 1.35rem;
+  border-top: 5px solid var(--granate);
+  background: linear-gradient(135deg, #142A4F 0%, #1F3A68 55%, #2A4E86 100%);
   color: #DCE6F5;
 }
-.pie p { margin: .25rem 0; font-size: .9rem; }
+.pie-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: .85rem 1.5rem;
+  margin: 0;
+  padding: 0 0 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .25);
+}
+.pie-datos > div { min-width: 0; }
+.pie-datos dt {
+  margin: 0;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #F3C9D0;
+}
+.pie-datos dd {
+  margin: .15rem 0 0;
+  font-size: .93rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+.pie-decl { margin: .9rem 0 0; font-size: .85rem; font-style: italic; color: #DCE6F5; }
+.pie-volver { margin: .35rem 0 0; font-size: .9rem; }
 .pie strong { color: #ffffff; }
 .pie a { display: inline-flex; align-items: center; min-height: 44px; color: #ffffff; font-weight: 600; }
-.pie .separador { margin-inline: .4rem; opacity: .65; }
-.pie-decl { font-style: italic; }
 
 @media (min-width: 900px) {
   .cabecera-inner { position: relative; flex-direction: row; }
@@ -847,8 +876,8 @@ body.swal-abierto { overflow: hidden; }
 .cq {
   margin-top: 1rem;
   padding: 1rem 1.1rem;
-  border: 1px solid var(--borde);
-  border-left: 5px solid var(--azul);
+  border: 1px solid var(--granate);
+  border-left: 6px solid var(--granate);
   border-radius: 10px;
   background: #EDF2F9;
 }
@@ -883,7 +912,7 @@ body.swal-abierto { overflow: hidden; }
   min-width: 0;
   margin: 0 0 .8rem;
   padding: .85rem .95rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--granate);
   border-radius: 10px;
   background: var(--blanco);
 }
@@ -933,7 +962,7 @@ body.swal-abierto { overflow: hidden; }
 .cq-resumen {
   margin-top: 1rem;
   padding: .9rem 1rem;
-  border: 2px solid var(--azul);
+  border: 2px solid var(--granate);
   border-radius: 10px;
   background: var(--azul-100);
 }
@@ -941,14 +970,14 @@ body.swal-abierto { overflow: hidden; }
 .cq-resumen .cq-puntaje { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--azul); }
 .cq-resumen .cq-detalle { margin: .25rem 0 0; color: var(--texto); font-size: .93rem; }
 .cq-acciones { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
-.btn-ambar { background: var(--ambar); border-color: var(--ambar); color: #ffffff; }
-.btn-ambar:hover { background: #92400e; border-color: #92400e; }
+.btn-ambar { background: var(--ambar); border-color: var(--granate); color: #ffffff; }
+.btn-ambar:hover { background: #92400e; border-color: var(--granate-oscuro); }
 .cq-nota-csv { margin: .6rem 0 0; font-size: .86rem; color: var(--muted); }
 
 .cq-estadisticas {
   margin-top: 1rem;
   padding: .9rem 1rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--granate);
   border-radius: 10px;
   background: var(--blanco);
 }
@@ -1060,7 +1089,7 @@ body.swal-abierto { overflow: hidden; }
 .galeria-infografias {
   margin-top: 1rem;
   padding: 1rem 1.1rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--granate);
   border-radius: 10px;
   background: var(--blanco);
 }
@@ -1120,7 +1149,8 @@ body.swal-abierto { overflow: hidden; }
   a { color: #000000; text-decoration: none; }
   .ph { background: #ffffff; }
   .pie { background: #ffffff; color: #000000; border-top: 2px solid #000000; padding-top: 1rem; }
-  .pie p, .pie strong, .pie a { color: #000000; }
+  .pie p, .pie strong, .pie a, .pie-datos dt, .pie-datos dd { color: #000000; }
+  .pie-datos { border-bottom-color: #000000; }
 }
 </style>
 </head>
@@ -2027,9 +2057,15 @@ body.swal-abierto { overflow: hidden; }
 
 <footer class="pie">
   <div class="contenedor">
-    <p><strong>Versión 1.0</strong><span class="separador" aria-hidden="true">|</span>Fecha: Diciembre 2026<span class="separador" aria-hidden="true">|</span>Equipo: Natali Huillca, David Lupaca, Erick Cruz (UNSA – Maestría en Ciencias: Informática)<span class="separador" aria-hidden="true">|</span>Licencia: CC BY-NC 4.0</p>
+    <dl class="pie-datos">
+      <div><dt>Versión</dt><dd>1.0</dd></div>
+      <div><dt>Fecha</dt><dd>Diciembre 2026</dd></div>
+      <div><dt>Equipo</dt><dd>Natali Huillca, David Lupaca, Erick Cruz</dd></div>
+      <div><dt>Institución</dt><dd>UNSA · Maestría en Ciencias: Informática</dd></div>
+      <div><dt>Licencia</dt><dd>Creative Commons CC BY-NC 4.0</dd></div>
+    </dl>
     <p class="pie-decl">«Elaborado con apoyo de IA generativa; estructura, cifras y contenidos verificados por el equipo».</p>
-    <p><a href="#contenido">Volver al contenido del manual</a></p>
+    <p class="pie-volver"><a href="#contenido">Volver al contenido del manual</a></p>
   </div>
 </footer>
 

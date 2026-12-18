@@ -11,6 +11,9 @@
   --azul: #0F2C59;
   --azul-oscuro: #0A1F40;
   --azul-100: #E7EDF6;
+  --granate: #7B1E2B;
+  --granate-oscuro: #5C131E;
+  --granate-100: #F7E9EC;
   --fondo: #F8FAFC;
   --blanco: #ffffff;
   --ambar: #B45309;
@@ -61,9 +64,10 @@ img, svg { max-width: 100%; }
 }
 
 .cabecera {
-  background: var(--azul);
+  background: linear-gradient(135deg, #0A1F40 0%, #0F2C59 55%, #1F437A 100%);
   color: #ffffff;
   padding-block: 1.4rem;
+  border-bottom: 5px solid var(--granate);
 }
 .cabecera :focus-visible { outline-color: #FDE68A; }
 
@@ -96,7 +100,7 @@ main {
 
 .tarjeta {
   padding: clamp(1rem, 2.6vw, 1.75rem);
-  border: 1px solid var(--borde);
+  border: 2px solid var(--granate);
   border-radius: var(--radio);
   background: var(--blanco);
   box-shadow: var(--sombra);
@@ -105,7 +109,7 @@ main {
 .instrucciones {
   margin: 0 0 1rem;
   padding: .8rem 1rem;
-  border-left: 5px solid var(--azul);
+  border-left: 5px solid var(--granate);
   border-radius: 8px;
   background: var(--azul-100);
 }
@@ -155,7 +159,7 @@ main {
 .pregunta {
   margin: 0 0 1rem;
   padding: .95rem 1.05rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--granate);
   border-radius: 12px;
   background: var(--blanco);
   min-width: 0;
@@ -223,7 +227,7 @@ main {
 .resumen {
   margin-top: 1.25rem;
   padding: 1rem 1.1rem;
-  border: 2px solid var(--azul);
+  border: 2px solid var(--granate);
   border-radius: 12px;
   background: var(--azul-100);
 }
@@ -256,7 +260,7 @@ main {
   min-height: 46px;
   min-width: 46px;
   padding: .6rem 1rem;
-  border: 2px solid var(--azul);
+  border: 2px solid var(--granate);
   border-radius: 10px;
   background: var(--blanco);
   color: var(--azul);
@@ -268,8 +272,8 @@ main {
 .btn:hover { background: var(--azul-100); }
 .btn-primario { background: var(--azul); color: #ffffff; }
 .btn-primario:hover { background: var(--azul-oscuro); }
-.btn-ambar { background: var(--ambar); border-color: var(--ambar); color: #ffffff; }
-.btn-ambar:hover { background: var(--ambar-oscuro); border-color: var(--ambar-oscuro); }
+.btn-ambar { background: var(--ambar); border-color: var(--granate); color: #ffffff; }
+.btn-ambar:hover { background: var(--ambar-oscuro); border-color: var(--granate-oscuro); }
 .btn:disabled {
   opacity: .55;
   cursor: not-allowed;
@@ -287,7 +291,7 @@ main {
 .estadisticas {
   margin-top: 1.25rem;
   padding: 1rem 1.1rem;
-  border: 1px solid var(--borde);
+  border: 2px solid var(--granate);
   border-radius: 12px;
   background: var(--blanco);
   box-shadow: var(--sombra);
@@ -439,11 +443,14 @@ main {
 
 .pie {
   margin-top: 1.25rem;
-  padding-block: 1.1rem;
-  font-size: .85rem;
+  padding-block: 1.15rem;
+  border-top: 2px solid var(--granate);
+  font-size: .86rem;
   color: var(--muted);
   text-align: center;
 }
+.pie p { margin: 0 auto; max-width: 68ch; }
+.pie .pie-meta { margin-top: .4rem; font-weight: 700; color: var(--azul); }
 
 @media (max-width: 560px) {
   .acciones .btn { width: 100%; }
@@ -656,7 +663,8 @@ main {
   </div>
 
   <footer class="pie">
-    <p>Actividad de autoevaluación formativa · No se envía información a ningún servidor; el historial estadístico se guarda solo en este dispositivo.</p>
+    <p>Actividad de autoevaluación formativa. No se envía información a ningún servidor; el historial estadístico se guarda solo en este dispositivo.</p>
+    <p class="pie-meta">Herramientas Digitales para Profesores · Grupo 1 · UNSA · CC BY-NC 4.0</p>
   </footer>
 </main>
 
